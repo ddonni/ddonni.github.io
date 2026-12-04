@@ -146,7 +146,9 @@ html { scroll-behavior: smooth; }
 .project-head .lead { font-size: 17.5px; margin: 10px 0 12px; }
 .project-head .links { font-size: 14.5px; color: var(--muted); }
 .project-head .shot img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
-.ba { margin-top: 18px; }
+.ba { margin-top: 18px; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 14px; }
+.ba > .box { align-self: stretch; }
+.ba-arrow { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
 .ba .box p + p { margin-top: 10px; }
 .ba .box p { font-size: 15.5px; }
 .ba .box h3 { margin-bottom: 10px; }
@@ -303,8 +305,18 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
 .case-list button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
 .case { display: block; scroll-margin-top: calc(var(--header-h) + 8px); }
 .case + .case { margin-top: 40px; padding-top: 36px; border-top: 1px dashed var(--line); }
+.more-cases { margin-top: 40px; border-top: 1px dashed var(--line); padding-top: 24px; }
+.more-cases > summary { cursor: pointer; font-weight: 700; font-size: 17px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 10px; list-style: none; }
+.more-cases > summary::-webkit-details-marker { display: none; }
+.more-cases > summary::before { content: "▸ "; color: var(--accent); }
+.more-cases[open] > summary::before { content: "▾ "; }
+.more-cases > summary small { display: block; font-weight: 400; font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+.more-cases > summary:hover { border-color: var(--accent); }
+.more-cases > .case:first-of-type { margin-top: 32px; }
 .case .meta { font-size: 13.5px; color: var(--muted); font-family: var(--mono); }
+.case .meta .proj { display: inline-block; font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 9px; margin-right: 8px; vertical-align: 1px; }
 .case h3 { font-size: 25px; font-weight: 800; margin: 4px 0 6px; }
+.case .box h3 { font-size: 17px; margin: 0 0 6px; }
 .case .one { font-size: 17px; color: var(--muted); margin-bottom: 20px; }
 .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 24px; }
 .metric { background: var(--hl-soft); border-radius: 10px; padding: 14px 16px; }
@@ -336,6 +348,8 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
 @media (max-width: 860px) {
   .g3, .g4, .g6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .g2 { grid-template-columns: 1fr; }
+  .ba { grid-template-columns: 1fr; }
+  .ba-arrow { transform: rotate(90deg); justify-self: center; }
   .arch { grid-template-columns: 1fr; }
   .who { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .project-head { grid-template-columns: 1fr; }
@@ -390,7 +404,7 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
     </div>
     <div>
       <h1>곽도현<span class="role">DevOps / Cloud Engineer</span></h1>
-      <p class="pitch"><b>장애를 기다리지 않고 먼저 일으켜 봅니다.</b> 운영 중인 서버에서 DB를 일부러 멈춰 보고, DB가 죽어도 "정상"이라고 답하던 헬스체크를 찾아 고쳤습니다.</p>
+      <p class="pitch"><b>장애를 기다리지 않고 먼저 일으켜 봅니다.</b><br>운영 중인 서버에서 DB를 일부러 멈춰 보고, DB가 죽어도 "정상"이라고 답하던 헬스체크를 찾아 고쳤습니다.</p>
       <div class="btns">
         <a class="primary" href="#troubleshooting">문제 해결 사례 보기</a>
         <a href="mailto:kwakdh25@gmail.com">✉ kwakdh25@gmail.com</a>
@@ -402,8 +416,8 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
 
   <div class="project-head">
     <div>
-      <p class="section-title">대표 프로젝트 · Archive Room</p>
-      <h2>22초 기다리던 서비스를, 멈추지 않고 AWS 서버 한 대로 옮겨 직접 운영하기</h2>
+      <p class="section-title">대표 프로젝트</p>
+      <h2>Archive Room</h2>
       <p class="lead">책·애니·영화·음악 취향을 한 곳에 모아 링크 하나로 보여 주는 웹 서비스입니다.</p>
       <p class="links">기획 · 개발 · 인프라 · 운영 1인 (2026.09 ~)<br>서비스 · <a href="https://ddonni.github.io/mysite/">ddonni.github.io/mysite</a> · GitHub · <a href="https://github.com/ddonni/mysite">mysite</a> · <a href="https://github.com/ddonni/mysite-backend">mysite-backend</a> · <a href="https://github.com/ddonni/mysite-infra">mysite-infra</a></p>
     </div>
@@ -418,12 +432,13 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
     <div class="stat"><div class="num">$12<small>/월</small></div><div class="label">운영 비용 (+VAT)</div><p>NAT 게이트웨이 · RDS 없이, 더 싼 ARM 인스턴스로</p></div>
   </div>
 
-  <div class="grid g2 ba">
+  <div class="grid ba">
     <div class="box">
       <span class="tag">이전 · 2026.09 ~ 10.17</span>
       <h3>Render 무료 플랜 + Neon — 잠들고, 멀고, 안이 보이지 않는 서버</h3>
-      <p>15분간 요청이 없으면 서버가 잠들어 첫 요청이 <span class="n">22초</span> 걸렸습니다. 로그로 쪼개 보니 전부 앱이 다시 뜨는 시간이었고, 서버·DB가 미국 리전이라 평소에도 느렸습니다. 무엇보다 서버 안을 볼 수 없어 <b>원인을 추측만 할 수 있다</b>는 게 문제였습니다.</p>
+      <p>15분간 요청이 없으면 서버가 잠들어 첫 요청이 <span class="n">22초</span> 걸렸습니다.<br>로그로 쪼개 보니 전부 앱이 다시 뜨는 시간이었고, 서버·DB가 미국 리전이라 평소에도 느렸습니다.<br>무엇보다 서버 안을 볼 수 없어 <b>원인을 추측만 할 수 있다</b>는 게 문제였습니다.</p>
     </div>
+    <div class="ba-arrow" aria-hidden="true">→</div>
     <div class="box">
       <span class="tag">이후 · 2026.10.18 전환</span>
       <h3>AWS 서울 · 직접 만든 VPC 위의 EC2 한 대 — 열린 포트는 80/443뿐</h3>
@@ -439,7 +454,7 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
 <!-- ═════════ 아키텍처 ═════════ -->
 <section class="panel" id="architecture" data-title="아키텍처">
   <h2>아키텍처</h2>
-  <p class="lead">관리형 서비스 없이도 HTTPS, 백업, 키 없는 자동 배포, 바깥 감시까지 서버 한 대에서 직접 갖췄습니다. 같은 색 네모를 따라가면 각 흐름이 어디로 들어와 어디로 나가는지 보입니다.</p>
+  <p class="lead">관리형 서비스 없이도 HTTPS, 백업, 키 없는 자동 배포, 바깥 감시까지 서버 한 대에서 직접 갖췄습니다.<br>같은 색 네모를 따라가면 각 흐름이 어디로 들어와 어디로 나가는지 보입니다.</p>
   <div class="dia">
     <!-- 바깥: 사용자 · GitHub -->
     <div class="dia-out">
@@ -520,17 +535,17 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
     <div class="box why">
       <span class="tag">감시 위치</span>
       <h3>서버 안 감시 대신, 다른 리전(도쿄)의 Lambda</h3>
-      <p>서버가 통째로 죽으면 서버 안에서는 알릴 수 없고, 같은 리전에 두면 리전 장애 때 감시도 같이 멈춥니다. 새벽 재부팅(19초)에는 울리지 않게 20초 간격 3번 모두 실패해야 알립니다.</p>
+      <p>서버가 통째로 죽으면 서버 안에서는 알릴 수 없고, 같은 리전에 두면 리전 장애 때 감시도 같이 멈춥니다.<br>새벽 재부팅(19초)에는 울리지 않게 20초 간격 3번 모두 실패해야 알립니다.</p>
     </div>
     <div class="box why">
       <span class="tag">실행 방식</span>
       <h3>Docker 대신 venv + systemd</h3>
-      <p>목표가 리눅스 서비스 운영 자체를 익히는 것이라, 프로세스·계정·권한·로그를 OS 수준에서 직접 다뤘습니다. 대가는 환경 재현성이고, 컨테이너는 로컬 쿠버네티스 실습에서 따로 다뤘습니다.</p>
+      <p>목표가 리눅스 서비스 운영 자체를 익히는 것이라, 프로세스·계정·권한·로그를 OS 수준에서 직접 다뤘습니다.<br>대가는 환경 재현성이고, 컨테이너는 로컬 쿠버네티스 실습에서 따로 다뤘습니다.</p>
     </div>
     <div class="box why">
       <span class="tag">서버 주소</span>
       <h3>IP 직접 대신, 무료 도메인 + 고정 IP</h3>
-      <p>서버를 바꿔도 프런트를 고치지 않으려고 도메인을 쓰고, 비용 때문에 무료 DNS(DuckDNS)를 골랐습니다. 첫 요청의 약 0.25초가 이 DNS 조회라는 걸 측정했지만, 체감 차이에 비해 비용이 커서 감수했습니다.</p>
+      <p>서버를 바꿔도 프런트를 고치지 않으려고 도메인을 쓰고, 비용 때문에 무료 DNS(DuckDNS)를 골랐습니다.<br>첫 요청의 약 0.25초가 이 DNS 조회라는 걸 측정했지만, 체감 차이에 비해 비용이 커서 감수했습니다.</p>
     </div>
   </div>
 </section>
@@ -538,7 +553,7 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
 <!-- ═════════ 보안 ═════════ -->
 <section class="panel" id="security" data-title="보안">
   <h2>보안</h2>
-  <p class="lead"><b>오래 사는 비밀을 두지 않습니다.</b> "털려도 피해가 작게"를 기준으로, 사람과 기계의 권한을 나누고 열린 문을 줄였습니다.</p>
+  <p class="lead"><b>권한은 짧게, 좁게 줍니다.</b><br>키는 필요할 때만 잠깐 빌리고, 서버가 침입당해도 백업과 코드는 건드릴 수 없게 했습니다.</p>
   <div class="grid g2">
     <div class="box">
       <h3>접속과 권한</h3>
@@ -552,7 +567,7 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
     <div class="box">
       <h3>서버와 데이터</h3>
       <ul>
-        <li>앱은 로그인할 수 없는 전용 계정으로 실행, 코드는 root 소유 → 앱이 털려도 코드를 못 바꿈</li>
+        <li>앱은 로그인할 수 없는 전용 계정으로 실행, 코드는 root 소유 → 앱에 침입당해도 코드는 못 바꿈</li>
         <li>DB 포트는 <b>네 겹</b>으로 막음: 보안그룹, ufw, <code>listen_addresses</code>, <code>pg_hba.conf</code>. 앱 롤은 슈퍼유저가 아님</li>
         <li>방 수정 토큰은 평문 대신 <b>SHA-256 해시</b>로만 저장 → DB 백업이 새도 토큰은 안 샘</li>
         <li>systemd 하드닝: <code>NoNewPrivileges</code>, <code>ProtectSystem=strict</code>, <code>ProtectHome</code>, <code>PrivateTmp</code></li>
@@ -564,7 +579,7 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
 <!-- ═════════ 자동화 ═════════ -->
 <section class="panel" id="automation" data-title="자동화">
   <h2>자동화</h2>
-  <p class="lead"><b>테스트한 그 커밋만 배포합니다.</b> main에 push하면 테스트를 통과한 커밋만 서버에 올라갑니다. GitHub에 AWS 키가 없고, 서버에 SSH 포트도 없습니다.</p>
+  <p class="lead"><b>테스트를 통과한 커밋만 배포합니다.</b><br>main에 push하면 pytest 168개를 먼저 돌리고, 모두 통과해야 서버에 올라갑니다.<br>GitHub에 AWS 키가 없고, 서버에 SSH 포트도 없습니다.</p>
   <div class="cd">
     <div class="g g-gh">
       <div class="gh" style="padding:6px 10px">GitHub</div>
@@ -649,72 +664,93 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
     <div class="case-list" aria-label="사례 바로가기"></div>
     <div class="cases">
 
-      <!-- 이사 -->
-      <article class="case" id="c-move" data-label="첫 요청 22초" data-sub="이사 결정 · 원인 분석">
-        <div class="meta">2026-10 · Render → AWS EC2</div>
-        <h3>첫 요청 22초 → 서버를 직접 운영해 0.285초</h3>
-        <p class="one">"무료라 느리다"에서 멈추지 않고, 22초가 어디서 나오는지 쪼갠 뒤 옮길 곳과 방식을 정했습니다.</p>
+      <!-- #11 -->
+      <article class="case" id="c11" data-label="DB를 멈추면?" data-sub="#11 · 장애 실험">
+        <div class="meta"><span class="proj">Archive Room</span>#11 · 2026-10-19 · 일부러 일으킨 장애 (DB 약 3초 중지)</div>
+        <h3>거짓말하는 /health, 엉뚱한 SSL 에러</h3>
+        <p class="one">예측은 다 맞았지만, 로그를 끝까지 읽다가 평소에 숨어 있던 문제를 찾았습니다.</p>
         <div class="metrics">
-          <div class="metric"><div class="v">22.0<small>초</small></div><div class="k">이사 전 첫 요청 (15분 무요청 후, 10회 평균)</div></div>
-          <div class="metric"><div class="v">0.285<small>초</small></div><div class="k">이사 후 같은 조건 10회 평균</div></div>
-          <div class="metric"><div class="v">0.008<small>초</small></div><div class="k">그중 서버 처리 시간</div></div>
-          <div class="metric"><div class="v">87<small>%</small></div><div class="k">남은 시간 중 무료 DNS 조회 (0.249초)</div></div>
+          <div class="metric"><div class="v">4 / 4</div><div class="k">예측 적중</div></div>
+          <div class="metric"><div class="v">200</div><div class="k">DB가 죽었는데도 <code>/health</code>는 healthy</div></div>
+          <div class="metric"><div class="v">매 연결 1회</div><div class="k">평소에도 실패하던 SSL 시도</div></div>
         </div>
         <dl class="steps">
-          <dt>문제</dt><dd>배포 후 직접 써 보니 첫 접속이 지나치게 느렸음. Render 무료 플랜은 15분간 요청이 없으면 잠듦</dd>
-          <dt>쪼개기</dt><dd>배포 로그 시각으로 나눠 보니 컨테이너 기동 약 <span class="n">14초</span> + 앱 import 약 <span class="n">1초</span> + DB 연결·마이그레이션 확인 약 <span class="n">7초</span> = 앱 기동 시간</dd>
-          <dt>결정</dt><dd><ul>
-            <li>상시 켜진 서버가 필요하고 AWS 운영 경험도 직접 쌓고 싶어, 직접 구성한 EC2로 이사 (강사님 피드백이 계기)</li>
-            <li>DB는 RDS(월 <span class="n">2만 원</span> 이상) 대신 같은 서버의 PostgreSQL. 인스턴스(t4g.micro, 1GB)가 작다고 의심해 <code>free</code>로 메모리를 직접 확인하고 스왑 <span class="n">1GB</span> 추가</li>
-            <li>인스턴스가 바뀌어도 프런트를 고치지 않게 IP 대신 도메인, 비용 때문에 무료 DNS(DuckDNS)</li>
+          <dt>발견 1</dt><dd>핵심 기능이 다 실패하는데 <code>/health</code>는 200. 이것만 감시하면 장애를 놓친다 → <code>/health</code>(프로세스)와 <code>/health/db</code>(DB까지, 503)로 나눔</dd>
+          <dt>발견 2</dt><dd><ul>
+            <li>DB를 껐으니 <code>Connection refused</code>가 나와야 하는데, 첫 줄이 <code>could not open certificate file ... Permission denied</code></li>
+            <li>libpq 기본값 <code>sslmode=prefer</code>가 먼저 SSL을 시도하며 홈의 인증서를 찾는데, systemd <code>ProtectHome</code> 때문에 "권한 없음" → 실패 후 평문 재시도</li>
+            <li><code>pg_stat_ssl</code>에서 앱 연결이 <code>ssl = f</code> → 새 연결마다 실패하는 SSL 시도를 한 번씩 하고 있었음</li>
           </ul></dd>
-          <dt>결과</dt><dd>첫 요청 <span class="n">22.0초 → 0.285초</span>. 남은 약 0.25초는 무료 DNS 조회(TTL 60초)로 확인했고, 비용 대비 체감 차이가 작아 그대로 둠. 월 약 <span class="n">$12</span>로 운영 중</dd>
+          <dt>해결</dt><dd>같은 서버 안의 연결이라 암호화할 대상이 없으므로 <code>sslmode=disable</code>. 다시 실험해 에러가 <code>Connection refused</code> 한 줄만 남는 것 확인</dd>
         </dl>
         <div class="learn"><b>배운 점</b><ul>
-          <li>"always-on이 잠드는 서버보다 빠른 건 당연"하므로 속도 자체는 성과로 내세우지 않는다. 숫자를 쪼개 원인을 확인한 과정이 핵심이다</li>
+          <li>보안 강화 설정은 다른 프로그램의 기본 동작과 부딪칠 수 있다. 켰으면 영향까지 확인한다</li>
+          <li>재시도가 있는 라이브러리는 에러 첫 줄이 진짜 원인이 아닐 수 있다</li>
         </ul></div>
-        <a class="source" href="https://github.com/ddonni/mysite-infra/blob/main/MEASUREMENTS.md">측정 기록 →</a>
+        <a class="source" href="https://github.com/ddonni/mysite-infra/blob/main/TROUBLESHOOTING.md">원본 기록 (#11) →</a>
       </article>
 
-      <!-- #10 -->
-      <article class="case" id="c10" data-label="가끔 나는 500" data-sub="#10 · 대조 실험">
-        <div class="meta">#10 · 2026-10-18 · 운영 중 발견</div>
-        <h3>하루 중 첫 요청만 500, 다시 하면 성공</h3>
-        <p class="one">원인은 새벽 자동 업데이트가 재시작한 DB였습니다. 고치기 전 버전으로 되돌려 같은 조건에서 500이 나는 것까지 확인했습니다.</p>
+      <!-- #15 -->
+      <article class="case" id="c15" data-label="배포가 AccessDenied" data-sub="#15 · CI/CD">
+        <div class="meta"><span class="proj">Archive Room</span>#15 · 2026-10-28 · 첫 자동 배포</div>
+        <h3>정책은 맞는데 GitHub Actions가 AWS 역할을 못 빌림</h3>
+        <p class="one">정책을 다시 읽는 대신, CloudTrail에서 실제로 들어온 값을 보고 비교했습니다.</p>
         <div class="metrics">
-          <div class="metric"><div class="v">21<small>바이트</small></div><div class="k">500 응답 크기 → Nginx가 아니라 <b>앱</b>이 낸 것</div></div>
-          <div class="metric"><div class="v">06:19:58</div><div class="k">자동 업데이트 중 PostgreSQL 재시작 시각</div></div>
-          <div class="metric"><div class="v">500 → 200</div><div class="k">같은 조건, 고치기 전 / 고친 뒤</div></div>
+          <div class="metric"><div class="v">2<small>분</small> 33<small>초</small></div><div class="k">재시도 끝에 실패. 서버에는 명령이 가지 않음</div></div>
+          <div class="metric"><div class="v">1<small>줄</small></div><div class="k">신뢰 정책의 <code>sub</code> 조건만 수정</div></div>
+          <div class="metric"><div class="v">덤</div><div class="k">배포 실패 알림이 실제로 도착하는 것까지 확인</div></div>
         </div>
         <dl class="steps">
-          <dt>증상</dt><dd>WebSocket 연결을 처음 시도할 때만 500, 25초 뒤 다시 하면 101. 그 뒤로 재현되지 않음</dd>
+          <dt>증상</dt><dd><code>Not authorized to perform sts:AssumeRoleWithWebIdentity</code></dd>
           <dt>확인한 것</dt><dd><ul>
-            <li>Nginx <code>error.log</code>는 비어 있음. <code>access.log</code>의 응답 크기가 <span class="n">21바이트</span> = uvicorn 기본 응답 <code>Internal Server Error</code>(21글자). Nginx가 냈다면 수백 바이트의 HTML</li>
-            <li>연결을 받기 전에 앱이 하는 일은 DB 조회 하나뿐</li>
-            <li><code>apt/history.log</code>: <span class="n">06:19~06:21</span> 자동 업데이트. <code>journalctl</code>: <span class="n">06:19:58</span>, <span class="n">06:20:29</span>에 PostgreSQL 재시작. 앱은 전날 밤부터 그대로</li>
-          </ul></dd>
-          <dt>원인</dt><dd>앱이 풀에 보관하던 DB 연결이 DB 재시작으로 전부 끊겼는데, 그날 첫 요청(15:04)이 끊긴 연결을 꺼내 쓰다 실패</dd>
-          <dt>해결</dt><dd><code>pool_pre_ping=True</code>: 연결을 꺼낼 때 살아 있는지 먼저 확인</dd>
-          <dt>검증</dt><dd>"요청 → DB 재시작 → 바로 요청"으로 재현
+            <li>신뢰 정책은 공식 문서 예시와 똑같았음</li>
+            <li>CloudTrail의 실패 이벤트: 거부된 요청은 <code>requestParameters</code>가 비어 있지만, <code>userIdentity.userName</code>에 GitHub가 실제로 보낸 <code>sub</code>가 있었음</li>
+          </ul>
             <div class="table-wrap"><table>
-              <thead><tr><th>코드</th><th>재시작 전</th><th>재시작 직후</th><th>한 번 더</th></tr></thead>
               <tbody>
-                <tr><td>고치기 전</td><td>200</td><td class="no">500</td><td>200</td></tr>
-                <tr><td>고친 뒤</td><td>200</td><td class="ok">200</td><td>—</td></tr>
+                <tr><td><b>정책</b></td><td><code>repo:ddonni/mysite-backend:ref:refs/heads/main</code></td></tr>
+                <tr><td><b>실제</b></td><td><code>repo:ddonni@&lt;사용자 ID&gt;/mysite-backend@&lt;레포 ID&gt;:ref:refs/heads/main</code></td></tr>
               </tbody>
             </table></div>
           </dd>
+          <dt>원인</dt><dd>GitHub가 <code>sub</code>에 고유 ID를 붙여 보냄. 같은 이름으로 레포를 새로 만들어도 이 역할을 빌릴 수 없게 하는 장치인데, 대부분의 문서는 옛 형식</dd>
+          <dt>해결</dt><dd>신뢰 정책의 <code>sub</code>를 실제 값으로 바꾸고 Re-run → 성공</dd>
         </dl>
         <div class="learn"><b>배운 점</b><ul>
-          <li>"다시 하면 되는" 에러도 <b>매일 새벽 업데이트 → 아침 첫 사용자 500</b>처럼 규칙적으로 반복될 수 있다</li>
-          <li>고쳤다는 걸 보이려면 고치기 전 실패와 고친 뒤 성공을 같은 조건에서 둘 다 보여야 한다</li>
+          <li><code>AccessDenied</code>는 무엇이 틀렸는지 일부러 알려 주지 않는다. 문서를 믿기 전에 실제로 온 값을 본다</li>
         </ul></div>
-        <a class="source" href="https://github.com/ddonni/mysite-infra/blob/main/TROUBLESHOOTING.md">원본 기록 (#10) →</a>
+        <a class="source" href="https://github.com/ddonni/mysite-infra/blob/main/TROUBLESHOOTING.md">원본 기록 (#15) →</a>
+      </article>
+
+      <!-- #7 -->
+      <article class="case" id="c7" data-label="DB 비밀번호 노출" data-sub="#7 · 보안 사고 대응">
+        <div class="meta"><span class="proj">Archive Room</span>#7 · 2026-10-17 · 데이터 이전 중</div>
+        <h3>운영 DB 비밀번호 노출 → 교체, 예전 값 거절까지 확인</h3>
+        <p class="one">"지운다"가 아니라 "교체한다"가 근본 대응이라는 걸 직접 겪었습니다.</p>
+        <div class="metrics">
+          <div class="metric"><div class="v">2<small>번</small></div><div class="k">노출 (대화창, 셸 기록)</div></div>
+          <div class="metric"><div class="v">200</div><div class="k">교체 직후 운영 사이트 정상</div></div>
+          <div class="metric"><div class="v">거절</div><div class="k">예전 비밀번호로 접속 → <code>authentication failed</code></div></div>
+        </div>
+        <dl class="steps">
+          <dt>상황</dt><dd>덤프 명령을 짜다가 접속 주소를 비밀번호째 붙여넣었고, 프롬프트가 뜨기 전에 붙여넣어 셸 기록에도 남음. 운영 서버가 같은 비밀번호를 쓰고 있었음</dd>
+          <dt>대응</dt><dd><ul>
+            <li>처음엔 기록만 지우면 된다고 생각했지만, AI 대화처럼 내가 지울 수 없는 곳에 이미 남았으므로 <b>노출로 보고 교체</b>하기로 결정. 연습이어도 실무와 같은 기준을 습관으로</li>
+            <li>셸 기록에서 그 줄 삭제(뒷정리). 비밀번호 자체로 검색하면 또 기록에 남으니 앞부분으로만 검색</li>
+            <li>비밀번호 재설정 → <b>곧바로</b> 운영 서버 설정 갱신 (늦으면 그사이 장애)</li>
+            <li>운영 사이트 200 확인, 예전 비밀번호가 거절되는 것까지 확인</li>
+          </ul></dd>
+        </dl>
+        <div class="learn"><b>배운 점</b><ul>
+          <li>비밀 값을 교체할 때는 쓰는 곳을 먼저 모두 파악하고, 바꾼 직후 서비스를 확인한다</li>
+          <li>용도별로 DB 롤을 나눴다면 피해 범위가 작았다 → 내 서버에서는 앱 전용 롤을 따로 둠</li>
+        </ul></div>
+        <a class="source" href="https://github.com/ddonni/mysite-infra/blob/main/TROUBLESHOOTING.md">원본 기록 (#7) →</a>
       </article>
 
       <!-- #12 -->
       <article class="case" id="c12" data-label="디스크 100%" data-sub="#12 · 장애 실험">
-        <div class="meta">#12 · 2026-10-19 · 일부러 일으킨 장애 (운영 중 약 3분)</div>
+        <div class="meta"><span class="proj">Archive Room</span>#12 · 2026-10-19 · 일부러 일으킨 장애 (운영 중 약 3분)</div>
         <h3>디스크 100% — 500을 낸 건 앱이 아니라 Nginx</h3>
         <p class="one">예측 4개 중 2개가 틀렸고, 틀린 곳에서 "같은 500이라도 출처가 다르다"는 걸 찾았습니다.</p>
         <div class="metrics">
@@ -752,67 +788,74 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
         <a class="source" href="https://github.com/ddonni/mysite-infra/blob/main/TROUBLESHOOTING.md">원본 기록 (#12) →</a>
       </article>
 
-      <!-- #11 -->
-      <article class="case" id="c11" data-label="DB를 멈추면?" data-sub="#11 · 장애 실험">
-        <div class="meta">#11 · 2026-10-19 · 일부러 일으킨 장애 (DB 약 3초 중지)</div>
-        <h3>거짓말하는 /health, 엉뚱한 SSL 에러</h3>
-        <p class="one">예측은 다 맞았지만, 로그를 끝까지 읽다가 평소에 숨어 있던 문제를 찾았습니다.</p>
+      <details class="more-cases">
+        <summary>다른 사례 6건 더 보기 <small>첫 요청 22초 · 가끔 나는 500 · 사진 CORS · 파드 경쟁 조건 · 쿠버네티스 장애 실험 · 무한 재시작</small></summary>
+      <!-- 이사 -->
+      <article class="case" id="c-move" data-label="첫 요청 22초" data-sub="이사 결정 · 원인 분석">
+        <div class="meta"><span class="proj">Archive Room</span>2026-10 · Render → AWS EC2</div>
+        <h3>첫 요청 22초 → 서버를 직접 운영해 0.285초</h3>
+        <p class="one">"무료라 느리다"에서 멈추지 않고, 22초가 어디서 나오는지 쪼갠 뒤 옮길 곳과 방식을 정했습니다.</p>
         <div class="metrics">
-          <div class="metric"><div class="v">4 / 4</div><div class="k">예측 적중</div></div>
-          <div class="metric"><div class="v">200</div><div class="k">DB가 죽었는데도 <code>/health</code>는 healthy</div></div>
-          <div class="metric"><div class="v">매 연결 1회</div><div class="k">평소에도 실패하던 SSL 시도</div></div>
+          <div class="metric"><div class="v">22.0<small>초</small></div><div class="k">이사 전 첫 요청 (15분 무요청 후, 10회 평균)</div></div>
+          <div class="metric"><div class="v">0.285<small>초</small></div><div class="k">이사 후 같은 조건 10회 평균</div></div>
+          <div class="metric"><div class="v">0.008<small>초</small></div><div class="k">그중 서버 처리 시간</div></div>
+          <div class="metric"><div class="v">87<small>%</small></div><div class="k">남은 시간 중 무료 DNS 조회 (0.249초)</div></div>
         </div>
         <dl class="steps">
-          <dt>발견 1</dt><dd>핵심 기능이 다 실패하는데 <code>/health</code>는 200. 이것만 감시하면 장애를 놓친다 → <code>/health</code>(프로세스)와 <code>/health/db</code>(DB까지, 503)로 나눔</dd>
-          <dt>발견 2</dt><dd><ul>
-            <li>DB를 껐으니 <code>Connection refused</code>가 나와야 하는데, 첫 줄이 <code>could not open certificate file ... Permission denied</code></li>
-            <li>libpq 기본값 <code>sslmode=prefer</code>가 먼저 SSL을 시도하며 홈의 인증서를 찾는데, systemd <code>ProtectHome</code> 때문에 "권한 없음" → 실패 후 평문 재시도</li>
-            <li><code>pg_stat_ssl</code>에서 앱 연결이 <code>ssl = f</code> → 새 연결마다 실패하는 SSL 시도를 한 번씩 하고 있었음</li>
+          <dt>문제</dt><dd>배포 후 직접 써 보니 첫 접속이 지나치게 느렸음. Render 무료 플랜은 15분간 요청이 없으면 잠듦</dd>
+          <dt>쪼개기</dt><dd>배포 로그 시각으로 나눠 보니 컨테이너 기동 약 <span class="n">14초</span> + 앱 import 약 <span class="n">1초</span> + DB 연결·마이그레이션 확인 약 <span class="n">7초</span> = 앱 기동 시간</dd>
+          <dt>결정</dt><dd><ul>
+            <li>상시 켜진 서버가 필요하고 AWS 운영 경험도 직접 쌓고 싶어, 직접 구성한 EC2로 이사 (강사님 피드백이 계기)</li>
+            <li>DB는 RDS(월 <span class="n">2만 원</span> 이상) 대신 같은 서버의 PostgreSQL. 인스턴스(t4g.micro, 1GB)가 작다고 의심해 <code>free</code>로 메모리를 직접 확인하고 스왑 <span class="n">1GB</span> 추가</li>
+            <li>인스턴스가 바뀌어도 프런트를 고치지 않게 IP 대신 도메인, 비용 때문에 무료 DNS(DuckDNS)</li>
           </ul></dd>
-          <dt>해결</dt><dd>같은 서버 안의 연결이라 암호화할 대상이 없으므로 <code>sslmode=disable</code>. 다시 실험해 에러가 <code>Connection refused</code> 한 줄만 남는 것 확인</dd>
+          <dt>결과</dt><dd>첫 요청 <span class="n">22.0초 → 0.285초</span>. 남은 약 0.25초는 무료 DNS 조회(TTL 60초)로 확인했고, 비용 대비 체감 차이가 작아 그대로 둠. 월 약 <span class="n">$12</span>로 운영 중</dd>
         </dl>
         <div class="learn"><b>배운 점</b><ul>
-          <li>보안 강화 설정은 다른 프로그램의 기본 동작과 부딪칠 수 있다. 켰으면 영향까지 확인한다</li>
-          <li>재시도가 있는 라이브러리는 에러 첫 줄이 진짜 원인이 아닐 수 있다</li>
+          <li>"always-on이 잠드는 서버보다 빠른 건 당연"하므로 속도 자체는 성과로 내세우지 않는다. 숫자를 쪼개 원인을 확인한 과정이 핵심이다</li>
         </ul></div>
-        <a class="source" href="https://github.com/ddonni/mysite-infra/blob/main/TROUBLESHOOTING.md">원본 기록 (#11) →</a>
+        <a class="source" href="https://github.com/ddonni/mysite-infra/blob/main/MEASUREMENTS.md">측정 기록 →</a>
       </article>
 
-      <!-- #15 -->
-      <article class="case" id="c15" data-label="배포가 AccessDenied" data-sub="#15 · CI/CD">
-        <div class="meta">#15 · 2026-10-28 · 첫 자동 배포</div>
-        <h3>정책은 맞는데 GitHub Actions가 AWS 역할을 못 빌림</h3>
-        <p class="one">정책을 다시 읽는 대신, CloudTrail에서 실제로 들어온 값을 보고 비교했습니다.</p>
+      <!-- #10 -->
+      <article class="case" id="c10" data-label="가끔 나는 500" data-sub="#10 · 대조 실험">
+        <div class="meta"><span class="proj">Archive Room</span>#10 · 2026-10-18 · 운영 중 발견</div>
+        <h3>하루 중 첫 요청만 500, 다시 하면 성공</h3>
+        <p class="one">원인은 새벽 자동 업데이트가 재시작한 DB였습니다.<br>고치기 전 버전으로 되돌려 같은 조건에서 500이 나는 것까지 확인했습니다.</p>
         <div class="metrics">
-          <div class="metric"><div class="v">2<small>분</small> 33<small>초</small></div><div class="k">재시도 끝에 실패. 서버에는 명령이 가지 않음</div></div>
-          <div class="metric"><div class="v">1<small>줄</small></div><div class="k">신뢰 정책의 <code>sub</code> 조건만 수정</div></div>
-          <div class="metric"><div class="v">덤</div><div class="k">배포 실패 알림이 실제로 도착하는 것까지 확인</div></div>
+          <div class="metric"><div class="v">21<small>바이트</small></div><div class="k">500 응답 크기 → Nginx가 아니라 <b>앱</b>이 낸 것</div></div>
+          <div class="metric"><div class="v">06:19:58</div><div class="k">자동 업데이트 중 PostgreSQL 재시작 시각</div></div>
+          <div class="metric"><div class="v">500 → 200</div><div class="k">같은 조건, 고치기 전 / 고친 뒤</div></div>
         </div>
         <dl class="steps">
-          <dt>증상</dt><dd><code>Not authorized to perform sts:AssumeRoleWithWebIdentity</code></dd>
+          <dt>증상</dt><dd>WebSocket 연결을 처음 시도할 때만 500, 25초 뒤 다시 하면 101. 그 뒤로 재현되지 않음</dd>
           <dt>확인한 것</dt><dd><ul>
-            <li>신뢰 정책은 공식 문서 예시와 똑같았음</li>
-            <li>CloudTrail의 실패 이벤트: 거부된 요청은 <code>requestParameters</code>가 비어 있지만, <code>userIdentity.userName</code>에 GitHub가 실제로 보낸 <code>sub</code>가 있었음</li>
-          </ul>
+            <li>Nginx <code>error.log</code>는 비어 있음. <code>access.log</code>의 응답 크기가 <span class="n">21바이트</span> = uvicorn 기본 응답 <code>Internal Server Error</code>(21글자). Nginx가 냈다면 수백 바이트의 HTML</li>
+            <li>연결을 받기 전에 앱이 하는 일은 DB 조회 하나뿐</li>
+            <li><code>apt/history.log</code>: <span class="n">06:19~06:21</span> 자동 업데이트. <code>journalctl</code>: <span class="n">06:19:58</span>, <span class="n">06:20:29</span>에 PostgreSQL 재시작. 앱은 전날 밤부터 그대로</li>
+          </ul></dd>
+          <dt>원인</dt><dd>앱이 풀에 보관하던 DB 연결이 DB 재시작으로 전부 끊겼는데, 그날 첫 요청(15:04)이 끊긴 연결을 꺼내 쓰다 실패</dd>
+          <dt>해결</dt><dd><code>pool_pre_ping=True</code>: 연결을 꺼낼 때 살아 있는지 먼저 확인</dd>
+          <dt>검증</dt><dd>"요청 → DB 재시작 → 바로 요청"으로 재현
             <div class="table-wrap"><table>
+              <thead><tr><th>코드</th><th>재시작 전</th><th>재시작 직후</th><th>한 번 더</th></tr></thead>
               <tbody>
-                <tr><td><b>정책</b></td><td><code>repo:ddonni/mysite-backend:ref:refs/heads/main</code></td></tr>
-                <tr><td><b>실제</b></td><td><code>repo:ddonni@&lt;사용자 ID&gt;/mysite-backend@&lt;레포 ID&gt;:ref:refs/heads/main</code></td></tr>
+                <tr><td>고치기 전</td><td>200</td><td class="no">500</td><td>200</td></tr>
+                <tr><td>고친 뒤</td><td>200</td><td class="ok">200</td><td>—</td></tr>
               </tbody>
             </table></div>
           </dd>
-          <dt>원인</dt><dd>GitHub가 <code>sub</code>에 고유 ID를 붙여 보냄. 같은 이름으로 레포를 새로 만들어도 이 역할을 빌릴 수 없게 하는 장치인데, 대부분의 문서는 옛 형식</dd>
-          <dt>해결</dt><dd>신뢰 정책의 <code>sub</code>를 실제 값으로 바꾸고 Re-run → 성공</dd>
         </dl>
         <div class="learn"><b>배운 점</b><ul>
-          <li><code>AccessDenied</code>는 무엇이 틀렸는지 일부러 알려 주지 않는다. 문서를 믿기 전에 실제로 온 값을 본다</li>
+          <li>"다시 하면 되는" 에러도 <b>매일 새벽 업데이트 → 아침 첫 사용자 500</b>처럼 규칙적으로 반복될 수 있다</li>
+          <li>고쳤다는 걸 보이려면 고치기 전 실패와 고친 뒤 성공을 같은 조건에서 둘 다 보여야 한다</li>
         </ul></div>
-        <a class="source" href="https://github.com/ddonni/mysite-infra/blob/main/TROUBLESHOOTING.md">원본 기록 (#15) →</a>
+        <a class="source" href="https://github.com/ddonni/mysite-infra/blob/main/TROUBLESHOOTING.md">원본 기록 (#10) →</a>
       </article>
 
       <!-- #13 -->
       <article class="case" id="c13" data-label="사진이 3D에서만 안 보임" data-sub="#13 · 직접 진단 주도">
-        <div class="meta">#13 · 2026-10-25 · 사진 버킷 이전 후</div>
+        <div class="meta"><span class="proj">Archive Room</span>#13 · 2026-10-25 · 사진 버킷 이전 후</div>
         <h3>숫자는 다 맞는데 로비에서만 사진이 안 보임 → CORS, 그다음엔 캐시</h3>
         <p class="one">서버 쪽 숫자가 다 맞아도, 클라이언트가 응답을 어떻게 쓰느냐에 따라 실패할 수 있다는 걸 배웠습니다.</p>
         <div class="metrics">
@@ -839,7 +882,7 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
 
       <!-- K8s race -->
       <article class="case" id="c-race" data-label="파드 2개의 경쟁 조건" data-sub="쿠버네티스 · 숨은 버그">
-        <div class="meta">쿠버네티스 실습 · 2026-11-06</div>
+        <div class="meta"><span class="proj">Archive Room</span>쿠버네티스 실습 · 2026-11-06</div>
         <h3>앱을 2개로 늘리자 드러난 마이그레이션 경쟁 조건</h3>
         <p class="one">운영(앱 1개)에서는 절대 보이지 않던 버그를 쿠버네티스로 옮기며 찾았습니다.</p>
         <div class="metrics">
@@ -857,35 +900,38 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
         <a class="source" href="https://github.com/ddonni/mysite-infra#쿠버네티스-로컬-실습-k8s">원본 기록 →</a>
       </article>
 
-      <!-- #7 -->
-      <article class="case" id="c7" data-label="DB 비밀번호 노출" data-sub="#7 · 보안 사고 대응">
-        <div class="meta">#7 · 2026-10-17 · 데이터 이전 중</div>
-        <h3>운영 DB 비밀번호 노출 → 교체, 예전 값 거절까지 확인</h3>
-        <p class="one">"지운다"가 아니라 "교체한다"가 근본 대응이라는 걸 직접 겪었습니다.</p>
-        <div class="metrics">
-          <div class="metric"><div class="v">2<small>번</small></div><div class="k">노출 (대화창, 셸 기록)</div></div>
-          <div class="metric"><div class="v">200</div><div class="k">교체 직후 운영 사이트 정상</div></div>
-          <div class="metric"><div class="v">거절</div><div class="k">예전 비밀번호로 접속 → <code>authentication failed</code></div></div>
-        </div>
-        <dl class="steps">
-          <dt>상황</dt><dd>덤프 명령을 짜다가 접속 주소를 비밀번호째 붙여넣었고, 프롬프트가 뜨기 전에 붙여넣어 셸 기록에도 남음. 운영 서버가 같은 비밀번호를 쓰고 있었음</dd>
-          <dt>대응</dt><dd><ul>
-            <li>처음엔 기록만 지우면 된다고 생각했지만, AI 대화처럼 내가 지울 수 없는 곳에 이미 남았으므로 <b>노출로 보고 교체</b>하기로 결정. 연습이어도 실무와 같은 기준을 습관으로</li>
-            <li>셸 기록에서 그 줄 삭제(뒷정리). 비밀번호 자체로 검색하면 또 기록에 남으니 앞부분으로만 검색</li>
-            <li>비밀번호 재설정 → <b>곧바로</b> 운영 서버 설정 갱신 (늦으면 그사이 장애)</li>
-            <li>운영 사이트 200 확인, 예전 비밀번호가 거절되는 것까지 확인</li>
-          </ul></dd>
-        </dl>
-        <div class="learn"><b>배운 점</b><ul>
-          <li>비밀 값을 교체할 때는 쓰는 곳을 먼저 모두 파악하고, 바꾼 직후 서비스를 확인한다</li>
-          <li>용도별로 DB 롤을 나눴다면 피해 범위가 작았다 → 내 서버에서는 앱 전용 롤을 따로 둠</li>
-        </ul></div>
-        <a class="source" href="https://github.com/ddonni/mysite-infra/blob/main/TROUBLESHOOTING.md">원본 기록 (#7) →</a>
+      <!-- 쿠버네티스 실험 -->
+      <article class="case" id="c-k8s" data-label="쿠버네티스에서 DB를 멈추면?" data-sub="쿠버네티스 · 장애 실험">
+        <div class="meta"><span class="proj">Archive Room</span>kind 클러스터 · Prometheus · Grafana · #11과 같은 장애</div>
+        <h3>DB를 멈추면 쿠버네티스는 어떻게 할까?</h3>
+        <p class="one">같은 앱과 DB를 PC의 kind 클러스터에 올리고, EC2 때(#11)와 같은 장애를 일으켰습니다.<br>실행 전에 예측을 먼저 적었습니다.</p>
+      <div class="grid g4" style="margin-bottom:22px">
+        <div class="stat"><div class="num">12<small>분</small></div><div class="label">DB 중지 시간</div><p><code>scale statefulset postgres --replicas=0</code></p></div>
+        <div class="stat"><div class="num">2 / 5</div><div class="label">틀린 예측</div><p>틀린 곳에서 요청 경로를 다시 배움</p></div>
+        <div class="stat"><div class="num">5<small>초</small> × 2</div><div class="label">readiness 탈락까지</div><p>약 10초. 수집 간격 30초라 그래프로는 못 잼</p></div>
+        <div class="stat"><div class="num">0</div><div class="label">재시작 · 사람 개입</div><p>DB가 돌아오자 저절로 회복</p></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>예측</th><th>결과</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>앱 파드가 재시작된다</td><td>재시작 없음. 재시작은 liveness 실패로만 일어나는데 liveness는 DB를 보지 않음</td><td class="no">틀림</td></tr>
+            <tr><td>Ready가 바뀐다</td><td>두 파드 모두 <code>0/1</code></td><td class="ok">맞음</td></tr>
+            <tr><td><code>/health</code> 200, <code>/health/db</code> 실패</td><td>Service를 거치면 둘 다 <b>응답 없음</b>. 엔드포인트가 비어 요청이 앱까지 안 감. 파드에 직접 보내면 200 / 503</td><td class="no">틀림</td></tr>
+            <tr><td>DB를 켜면 저절로 회복</td><td>사람 개입 없이 회복</td><td class="ok">맞음</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid g3" style="margin-top:22px">
+        <div class="box"><h3>EC2와 비교</h3><p>EC2에서는 앱이 요청마다 판단해 503을 줬고, 쿠버네티스에서는 readiness 결과를 보고 <b>Service가</b> 파드를 빼서 연결 자체가 끊겼습니다.</p></div>
+        <div class="box"><h3>배운 점</h3><p>요청이 어떤 경로를 거쳐 앱에 닿는지(Service → 엔드포인트 → 파드) 내 앱이라면 확실히 알고 있어야 한다.</p></div>
+        <div class="box"><h3>다음 설계</h3><p>DB가 잘못된 거지 파드가 잘못된 게 아니다.<br>readiness는 파드 자신만 보고, DB는 따로 감시해 원인을 바로 알 수 있게 나눈다.</p></div>
+      </div>
       </article>
 
       <!-- #8 + #14 -->
       <article class="case" id="c8" data-label="무한 재시작 · 502" data-sub="#8 · #14 · 서비스 운영">
-        <div class="meta">#8 · 2026-10-17 / #14 · 2026-10-27</div>
+        <div class="meta"><span class="proj">Archive Room</span>#8 · 2026-10-17 / #14 · 2026-10-27</div>
         <h3>앱이 계속 죽는데 겉으로는 살아 있고, 재시작 직후엔 502</h3>
         <p class="one">systemd와 Nginx가 각각 장애를 어떻게 보여 주는지 배웠습니다.</p>
         <div class="metrics">
@@ -913,38 +959,12 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
         </ul></div>
         <a class="source" href="https://github.com/ddonni/mysite-infra/blob/main/TROUBLESHOOTING.md">원본 기록 (#8, #9, #14) →</a>
       </article>
-
+      </details>
     </div>
   </div>
 </section>
 
-<!-- ═════════ 쿠버네티스 ═════════ -->
-<section class="panel" id="k8s" data-title="쿠버네티스 실험">
-  <h2>쿠버네티스 실험</h2>
-  <p class="lead"><b>DB를 멈추면 쿠버네티스는 어떻게 할까?</b> 같은 앱과 DB를 PC의 kind 클러스터에 올리고, Prometheus·Grafana로 보면서 EC2 때(#11)와 같은 장애를 일으켰습니다. 실행 전에 예측을 먼저 적었습니다.</p>
-  <div class="grid g4" style="margin-bottom:22px">
-    <div class="stat"><div class="num">12<small>분</small></div><div class="label">DB 중지 시간</div><p><code>scale statefulset postgres --replicas=0</code></p></div>
-    <div class="stat"><div class="num">2 / 5</div><div class="label">틀린 예측</div><p>틀린 곳에서 요청 경로를 다시 배움</p></div>
-    <div class="stat"><div class="num">5<small>초</small> × 2</div><div class="label">readiness 탈락까지</div><p>약 10초. 수집 간격 30초라 그래프로는 못 잼</p></div>
-    <div class="stat"><div class="num">0</div><div class="label">재시작 · 사람 개입</div><p>DB가 돌아오자 저절로 회복</p></div>
-  </div>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>예측</th><th>결과</th><th></th></tr></thead>
-      <tbody>
-        <tr><td>앱 파드가 재시작된다</td><td>재시작 없음. 재시작은 liveness 실패로만 일어나는데 liveness는 DB를 보지 않음</td><td class="no">틀림</td></tr>
-        <tr><td>Ready가 바뀐다</td><td>두 파드 모두 <code>0/1</code></td><td class="ok">맞음</td></tr>
-        <tr><td><code>/health</code> 200, <code>/health/db</code> 실패</td><td>Service를 거치면 둘 다 <b>응답 없음</b>. 엔드포인트가 비어 요청이 앱까지 안 감. 파드에 직접 보내면 200 / 503</td><td class="no">틀림</td></tr>
-        <tr><td>DB를 켜면 저절로 회복</td><td>사람 개입 없이 회복</td><td class="ok">맞음</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="grid g3" style="margin-top:22px">
-    <div class="box"><h3>EC2와 비교</h3><p>EC2에서는 앱이 요청마다 판단해 503을 줬고, 쿠버네티스에서는 readiness 결과를 보고 <b>Service가</b> 파드를 빼서 연결 자체가 끊겼습니다.</p></div>
-    <div class="box"><h3>배운 점</h3><p>요청이 어떤 경로를 거쳐 앱에 닿는지(Service → 엔드포인트 → 파드) 내 앱이라면 확실히 알고 있어야 한다.</p></div>
-    <div class="box"><h3>다음 설계</h3><p>DB가 잘못된 거지 파드가 잘못된 게 아니다. readiness는 파드 자신만 보고, DB는 따로 감시해 원인을 바로 알 수 있게 나눈다.</p></div>
-  </div>
-</section>
+
 
 
 </main>
@@ -980,7 +1000,7 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
 
   // 문제 해결: 사례 바로가기
   const list = document.querySelector('.case-list');
-  document.querySelectorAll('.case').forEach(c => {
+  document.querySelectorAll('.cases > .case').forEach(c => {
     const b = document.createElement('button');
     b.type = 'button';
     b.innerHTML = '<small></small><span class="t"></span>';
@@ -989,6 +1009,9 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
     b.addEventListener('click', () => c.scrollIntoView({ behavior: 'smooth' }));
     list.appendChild(b);
   });
+  // 인쇄할 때는 접힌 사례도 펼침
+  const more = document.querySelector('.more-cases');
+  window.addEventListener('beforeprint', () => { more.open = true; });
 })();
 </script>
 </body>
