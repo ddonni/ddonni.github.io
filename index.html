@@ -21,7 +21,7 @@
   --bad: #b2452f;
   --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --pad: clamp(16px, 4vw, 64px);
-  --header-h: 112px;
+  --header-h: 52px;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -66,18 +66,9 @@ header.top {
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
-.top-row {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 12px var(--pad) 6px;
-}
-.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.brand img { width: 40px; height: 40px; }
-.brand b { font-size: 18px; }
-.brand span { color: var(--muted); font-size: 14px; }
-.top-links { display: flex; gap: 14px; font-size: 14px; flex-shrink: 0; }
 nav.tabs {
   display: flex; gap: 4px;
-  padding: 0 var(--pad);
+  padding: 6px var(--pad) 0;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -96,8 +87,9 @@ nav.tabs button[aria-selected="true"] { color: var(--accent); border-bottom-colo
 
 /* ── 패널 ─────────────────────────────────── */
 main { padding: 36px var(--pad) 40px; }
-.panel { display: none; }
-.panel.on { display: block; animation: fade .18s ease-out; }
+html { scroll-behavior: smooth; }
+.panel { display: block; scroll-margin-top: calc(var(--header-h) + 8px); }
+.panel + .panel { margin-top: 72px; padding-top: 56px; border-top: 1px solid var(--line); }
 @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .panel > h2 { font-size: 30px; font-weight: 800; }
 .panel > .lead { font-size: 18px; color: var(--muted); margin: 8px 0 28px; max-width: 60em; }
@@ -133,19 +125,31 @@ main { padding: 36px var(--pad) 40px; }
 .stat p { color: var(--muted); font-size: 14.5px; }
 
 /* ── 개요(히어로) ─────────────────────────── */
-.hero { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
-.hero .badge { width: 168px; height: 168px; display: block; }
-.hero .badge-cap { text-align: center; font-size: 13px; color: var(--muted); margin-top: 6px; }
-.hero h1 { font-size: 44px; font-weight: 800; }
-.hero .role { font-size: 20px; color: var(--muted); margin-top: 4px; }
-.hero .pitch { font-size: 19px; margin: 18px 0 22px; max-width: 42em; }
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.hero .badge { width: 92px; height: 92px; display: block; margin: 0 auto; }
+.hero .badge-cap { text-align: center; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.hero h1 { font-size: 30px; font-weight: 800; }
+.hero .role { font-size: 17px; font-weight: 500; color: var(--muted); margin-left: 10px; }
+.hero .pitch { font-size: 16.5px; margin: 6px 0 12px; max-width: 52em; }
 .btns { display: flex; flex-wrap: wrap; gap: 10px; }
 .btns a {
-  border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px;
-  font-size: 15px; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 5px 12px;
+  font-size: 14px; color: var(--ink); background: var(--bg);
 }
 .btns a.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btns a:hover { border-color: var(--accent); text-decoration: none; }
+
+/* ── 대표 프로젝트 (개요 안) ─────────────── */
+.project-head { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: center; margin: 28px 0 8px; }
+.project-head .section-title { margin: 0 0 6px; }
+.project-head h2 { font-size: 28px; font-weight: 800; }
+.project-head .lead { font-size: 17.5px; margin: 10px 0 12px; }
+.project-head .links { font-size: 14.5px; color: var(--muted); }
+.project-head .shot img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
+.ba { margin-top: 18px; }
+.ba .box p + p { margin-top: 10px; }
+.ba .box p { font-size: 15.5px; }
+.ba .box h3 { margin-bottom: 10px; }
 
 /* ── 경력 타임라인 ────────────────────────── */
 .timeline { border-left: 2px solid var(--line); padding-left: 24px; margin-left: 6px; }
@@ -204,10 +208,22 @@ main { padding: 36px var(--pad) 40px; }
 .ar.down { padding: 0; font-size: 13px; }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .pills span { font-size: 12.5px; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
-.svcrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.svcrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.flowbox { position: relative; border: 2px dashed; border-radius: 12px; padding: 18px 10px 12px; }
+.flowbox > .nb { position: absolute; top: -12px; left: -12px; width: 24px; height: 24px; font-size: 13px; }
+.flowbox.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.flowbox.f1 { border-color: #1f5fbf; } .flowbox.f2 { border-color: #1d7a4f; } .flowbox.f3 { border-color: #8c4fff; } .flowbox.f4 { border-color: #d9480f; }
+.dia-out { gap: 24px !important; }
+.dia-out .flowbox { display: grid; gap: 18px; }
 .svccol { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin-top: 20px; font-size: 15px; color: var(--muted); }
 .legend b { color: var(--ink); margin-right: 6px; }
+.legend .nb { margin-right: 8px; vertical-align: 1px; }
+.dia-hint { margin-top: 18px; font-size: 14px; color: var(--muted); }
+.svc { position: relative; }
+.nb { font-style: normal; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; color: #fff; font-size: 12px; font-weight: 800; box-shadow: 0 0 0 2px var(--bg); }
+.nb.n1 { background: #1f5fbf; } .nb.n2 { background: #1d7a4f; } .nb.n3 { background: #8c4fff; } .nb.n4 { background: #d9480f; }
+.ar small { display: block; font-size: 11px; line-height: 1.2; text-align: center; max-width: 64px; }
 .legend i {
   font-style: normal; display: inline-grid; place-items: center;
   width: 22px; height: 22px; border-radius: 50%;
@@ -233,6 +249,30 @@ main { padding: 36px var(--pad) 40px; }
   .svccol { flex-direction: column; }
 }
 
+
+/* 자동화 그림 */
+.cd { display: grid; grid-template-columns: minmax(0, 3fr) auto minmax(0, 3fr) auto minmax(0, 1.2fr); gap: 8px; align-items: center; margin-bottom: 24px; }
+.cd { max-width: 1080px; }
+.cd > .g { padding: 34px 10px 12px; }
+.cd .g > .gh { font-size: 12px; }
+.cd .g > .gh img { width: 24px; height: 24px; }
+.cd .svc .ic { width: 38px; height: 38px; margin-bottom: 2px; }
+.cd .svc .ic.chip { padding: 6px; border-radius: 8px; }
+.cd .svc b { font-size: 12.5px; }
+.cd .svc span:not(.ic) { font-size: 11px; }
+.cd .ar { font-size: 16px; padding-top: 8px; }
+.cd .ar small, .cd .ar.down { font-size: 10.5px; }
+.cd .cd-ar { align-self: center; padding: 0; text-align: center; }
+.g-gh { border-color: #24292f; }
+.g-gh > .gh { color: #24292f; }
+.g-check { border: 1.5px dashed var(--muted); }
+.g-check > .gh { color: var(--muted); padding: 6px 10px; }
+@media (prefers-color-scheme: dark) { .g-gh { border-color: #8b95a5; } .g-gh > .gh { color: var(--ink); } }
+@media (max-width: 1100px) {
+  .cd { grid-template-columns: 1fr; }
+  .cd .cd-ar { transform: none; }
+  .cd .cd-ar::first-letter { font-size: 0; }
+}
 /* 흐름 */
 .flow { display: flex; gap: 8px; margin-bottom: 22px; }
 .step { flex: 1 1 0; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 8px; padding: 10px 12px; background: var(--bg); }
@@ -249,8 +289,8 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
 .table-wrap table tr:last-child td { border-bottom: 0; }
 
 /* ── 문제 해결: 목록 + 상세 ───────────────── */
-.ts { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: start; }
-.case-list { display: grid; gap: 6px; position: sticky; top: calc(var(--header-h) + 16px); }
+.ts { display: block; }
+.case-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
 .case-list button {
   font: inherit; text-align: left; cursor: pointer;
   background: var(--bg); color: var(--ink);
@@ -261,8 +301,8 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
 .case-list button .t { font-weight: 700; font-size: 15px; }
 .case-list button:hover { border-color: var(--accent); }
 .case-list button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
-.case { display: none; }
-.case.on { display: block; animation: fade .18s ease-out; }
+.case { display: block; scroll-margin-top: calc(var(--header-h) + 8px); }
+.case + .case { margin-top: 40px; padding-top: 36px; border-top: 1px dashed var(--line); }
 .case .meta { font-size: 13.5px; color: var(--muted); font-family: var(--mono); }
 .case h3 { font-size: 25px; font-weight: 800; margin: 4px 0 6px; }
 .case .one { font-size: 17px; color: var(--muted); margin-bottom: 20px; }
@@ -280,26 +320,16 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
 .learn { margin-top: 20px; background: var(--soft); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 14px 18px; }
 .learn b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 4px; }
 .learn ul { margin: 0; padding-left: 18px; }
+.panel > .learn { margin: 18px 0 8px; }
+.learn p { color: var(--muted); font-size: 15px; }
 .source { display: inline-block; margin-top: 14px; font-size: 14px; }
 
 /* ── 이전/다음 ────────────────────────────── */
-.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line); }
-.pager button {
-  font: inherit; cursor: pointer;
-  background: var(--bg); color: var(--ink);
-  border: 1px solid var(--line); border-radius: 10px;
-  padding: 12px 18px; min-width: 200px; text-align: left;
-}
-.pager button.next { text-align: right; margin-left: auto; }
-.pager button small { display: block; color: var(--muted); font-size: 12.5px; }
-.pager button b { font-size: 16px; }
-.pager button:hover { border-color: var(--accent); }
-.pager button[hidden] { display: none; }
-.keys { text-align: center; color: var(--muted); font-size: 13px; margin-top: 12px; }
 
 /* ── 반응형 ───────────────────────────────── */
 @media (max-width: 1100px) {
-  .g4, .g6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .flow { flex-wrap: wrap; }
   .step { flex: 1 1 140px; }
 }
@@ -308,11 +338,8 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
   .g2 { grid-template-columns: 1fr; }
   .arch { grid-template-columns: 1fr; }
   .who { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .ts { grid-template-columns: 1fr; }
-  #project-top { grid-template-columns: 1fr !important; }
-  .case-list { position: static; display: flex; overflow-x: auto; padding-bottom: 4px; }
-  .case-list button { flex: 0 0 auto; max-width: 220px; }
-  .top-links { display: none; }
+  .project-head { grid-template-columns: 1fr; }
+  .project-head .shot { max-width: 360px; }
 }
 @media (max-width: 600px) {
   body { font-size: 15.5px; }
@@ -320,9 +347,10 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
   .panel > h2 { font-size: 24px; }
   .panel > .lead { font-size: 16px; }
   .hero { grid-template-columns: 1fr; gap: 16px; }
-  .hero .badge { width: 120px; height: 120px; }
-  .hero h1 { font-size: 32px; }
+  .hero .badge { width: 72px; height: 72px; margin: 0; }
+  .hero h1 { font-size: 26px; }
   .hero .pitch { font-size: 17px; }
+  .project-head h2 { font-size: 22px; }
   .g3, .g4, .g6, .who, .row3 { grid-template-columns: 1fr; }
   .chain { flex-direction: column; align-items: stretch; }
   .chain .arrow { text-align: center; transform: rotate(90deg); }
@@ -331,18 +359,16 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
   .case h3 { font-size: 21px; }
   .steps { grid-template-columns: 1fr; }
   .steps > dt { padding-bottom: 0; border-bottom: 0; }
-  .pager button { min-width: 0; flex: 1 1 0; }
-  .brand span { display: none; }
 }
 /* 인쇄: 탭을 모두 펼쳐서 (PDF로 저장해 이력서에 첨부) */
 @media print {
   header.top { position: static; }
-  nav.tabs, .pager, .keys, .case-list { display: none; }
-  .panel, .case { display: block !important; animation: none; }
+  nav.tabs, .case-list { display: none; }
+  .panel + .panel { margin-top: 0; padding-top: 0; border-top: 0; }
+  .case + .case { border-top: 0; }
   .panel { break-before: page; }
   .panel:first-child { break-before: auto; }
   .case { break-inside: avoid; margin-bottom: 28px; }
-  .ts { display: block; }
   .todo { background: none; }
 }
 </style>
@@ -350,21 +376,12 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
 <body>
 
 <header class="top">
-  <div class="top-row">
-    <div class="brand">
-      <div><b>곽도현</b> <span>· 서버·클라우드 엔지니어</span></div>
-    </div>
-    <div class="top-links">
-      <a href="mailto:kwakdh25@gmail.com">kwakdh25@gmail.com</a>
-      <a href="https://github.com/ddonni">GitHub</a>
-    </div>
-  </div>
-  <nav class="tabs" role="tablist" aria-label="섹션"></nav>
+  <nav class="tabs" aria-label="섹션"></nav>
 </header>
 
 <main>
 
-<!-- ═════════ 개요 ═════════ -->
+<!-- ═════════ 개요 (개요 + 프로젝트) ═════════ -->
 <section class="panel" id="overview" data-title="개요">
   <div class="hero">
     <div>
@@ -372,8 +389,7 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
       <div class="badge-cap"><a href="https://www.credly.com/badges/1d8d20ce-db7b-4152-bf16-3dc6cd660711/public_url">AWS SAA · 2026.11</a></div>
     </div>
     <div>
-      <h1>곽도현</h1>
-      <p class="role">DevOps / Cloud Engineer</p>
+      <h1>곽도현<span class="role">DevOps / Cloud Engineer</span></h1>
       <p class="pitch">문제를 직접 발견하고, 고친 뒤에는 <b>실제로 바뀌었는지까지 확인</b>하는 DevOps 엔지니어입니다. 개발자가 안정적으로 서비스를 배포하고 운영할 수 있는 환경을 만드는 엔지니어를 지향합니다.</p>
       <div class="btns">
         <a class="primary" href="#troubleshooting">문제 해결 사례 보기</a>
@@ -384,176 +400,57 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
     </div>
   </div>
 
-  <p class="section-title">한눈에 보기</p>
-  <div class="grid g3">
-    <div class="box">
-      <span class="tag">실무 · 8개월</span>
-      <h3>쿠버네티스 위의 서비스 운영</h3>
-      <p>소개팅 앱 DevOps 팀(3명). EKS(Fargate) prod/stage/dev 운영, ArgoCD GitOps 배포, Argo Rollouts 블루/그린, Datadog 모니터링, 파드 장애 대응</p>
+  <div class="project-head">
+    <div>
+      <p class="section-title">대표 프로젝트 · Archive Room</p>
+      <h2>22초 기다리던 서비스를, 멈추지 않고 AWS 서버 한 대로 옮겨 직접 운영하기</h2>
+      <p class="lead">책·애니·영화·음악 취향을 한 곳에 모아 링크 하나로 보여 주는 웹 서비스입니다.</p>
+      <p class="links">기획 · 개발 · 인프라 · 운영 1인 (2026.09 ~)<br>서비스 · <a href="https://ddonni.github.io/mysite/">ddonni.github.io/mysite</a> · GitHub · <a href="https://github.com/ddonni/mysite">mysite</a> · <a href="https://github.com/ddonni/mysite-backend">mysite-backend</a> · <a href="https://github.com/ddonni/mysite-infra">mysite-infra</a></p>
     </div>
-    <div class="box">
-      <span class="tag">개인 · 운영 중</span>
-      <h3>EC2 한 대를 바닥부터 직접 운영</h3>
-      <p>관리형 PaaS에서 돌던 내 서비스를 직접 만든 VPC·EC2로 이사. 리눅스·DB·Nginx·HTTPS·백업·알림을 직접 구성</p>
-    </div>
-    <div class="box">
-      <span class="tag">자동화</span>
-      <h3>CI/CD · IaC · 쿠버네티스</h3>
-      <p>키 없는 배포(OIDC → SSM), 운영 인프라를 Terraform으로 import, 로컬 쿠버네티스에서 Prometheus·Grafana로 장애 실험</p>
-    </div>
+    <a class="shot" href="https://ddonni.github.io/mysite/"><img src="images/service-room.png" alt="Archive Room 서비스 화면"></a>
   </div>
 
-  <p class="section-title">숫자로 보기</p>
-  <div class="grid g6">
-    <div class="stat"><div class="num">22.0→0.285<small>초</small></div><div class="label">첫 요청 시간</div><p>원인을 구간별로 쪼개 확인</p></div>
-    <div class="stat"><div class="num">15<small>건</small></div><div class="label">트러블슈팅 기록</div><p>증상 → 원인 → 검증 → 배운 점</p></div>
-    <div class="stat"><div class="num">17<small>개</small></div><div class="label">Terraform import</div><p>plan 결과 No changes</p></div>
-    <div class="stat"><div class="num">0<small>개</small></div><div class="label">서버의 AWS 키 · SSH 포트</div><p>역할·OIDC·SSM만 사용</p></div>
-    <div class="stat"><div class="num">0.8<small>초</small></div><div class="label">백업 → DB 복원</div><p>복구 훈련으로 확인</p></div>
-    <div class="stat"><div class="num">$12<small>/월</small></div><div class="label">운영 비용</div><p>NAT 게이트웨이 없이</p></div>
-  </div>
-
-  <p class="section-title">기술</p>
+  <p class="section-title">주요 성과</p>
   <div class="grid g4">
-    <div class="box"><h3>Linux</h3><p>Ubuntu, systemd, journald, ufw, unattended-upgrades</p></div>
-    <div class="box"><h3>AWS</h3><p>VPC, EC2, IAM, S3, Lambda, EventBridge, SSM, CloudTrail, EKS</p></div>
-    <div class="box"><h3>Web · DB</h3><p>Nginx, Let's Encrypt, FastAPI, PostgreSQL, WebSocket</p></div>
-    <div class="box"><h3>DevOps</h3><p>GitHub Actions, Terraform, ArgoCD, Kubernetes, Prometheus, Grafana, Datadog</p></div>
+    <div class="stat"><div class="num">22.0→0.285<small>초</small></div><div class="label">잠든 뒤 첫 요청 시간</div><p>남은 시간도 쪼개 보니 87%가 DNS 조회, 서버 처리는 0.008초</p></div>
+    <div class="stat"><div class="num">0<small>개</small></div><div class="label">서버의 AWS 키 · SSH 포트</div><p>EC2 역할 · GitHub OIDC · SSM(IAM + MFA)만 사용</p></div>
+    <div class="stat"><div class="num">0.8<small>초</small></div><div class="label">백업에서 DB 복원</div><p>서버는 백업을 지울 수 없음. 실제로 복원해 행 수까지 확인</p></div>
+    <div class="stat"><div class="num">$12<small>/월</small></div><div class="label">운영 비용 (+VAT)</div><p>NAT 게이트웨이 · RDS 없이, 더 싼 ARM 인스턴스로</p></div>
   </div>
-</section>
 
-<!-- ═════════ 경력 ═════════ -->
-<section class="panel" id="career" data-title="경력">
-  <h2>경력 · 학력 · 자격</h2>
-  <p class="lead">쿠버네티스 위의 서비스를 운영한 실무 경험이 있고, 지금은 서버 한 대를 바닥부터 운영하며 기본기를 다지고 있습니다.</p>
-  <div class="grid g2" style="align-items:start">
-    <div class="timeline">
-      <div class="tl">
-        <div class="date">2026.09 ~ 현재</div>
-        <h3>개인 프로젝트 · Archive Room 개발·운영</h3>
-        <ul>
-          <li>서비스 개발, AWS 이전, 운영, 자동화를 혼자 진행</li>
-          <li>운영 중 장애·실험 15건을 기록 (<a href="#troubleshooting">문제 해결</a>)</li>
-        </ul>
-      </div>
-      <div class="tl">
-        <div class="date">2026.09 ~ 2026.12</div>
-        <h3>SKT ALEPH 교육 과정</h3>
-      </div>
-      <div class="tl">
-        <div class="date">2025.02 ~ 2026.08</div>
-        <h3>군 복무</h3>
-      </div>
-      <div class="tl">
-        <div class="date">2024.01 ~ 2025.01</div>
-        <h3>버거킹 아르바이트</h3>
-      </div>
-      <div class="tl">
-        <div class="date">2022.07 ~ 2023.02</div>
-        <h3>㈜큐피스트 · DevOps 엔지니어</h3>
-        <p style="color:var(--muted);font-size:14.5px;margin-bottom:6px">소개팅 앱 서비스(iOS · Android · Web) · DevOps 팀 <span class="n">3명</span>(팀장 포함) · 개발자 <span class="n">10~15명</span></p>
-        <ul>
-          <li><b>EKS(Fargate) 기반 서비스 운영</b>: NestJS API, 워커, 웹 서버를 prod · stage · dev로 분리 운영, 환경별 매니페스트를 Git으로 관리(GitOps)</li>
-          <li><b>배포 파이프라인</b>: GitHub Actions(이미지 빌드 → ECR → 매니페스트 태그를 커밋 SHA로 자동 커밋) → ArgoCD 동기화 → Argo Rollouts 블루/그린 (prod는 확인 후 수동 전환)</li>
-          <li><b>배포 장애 대응</b>: <code>CrashLoopBackOff</code>, <code>ImagePullBackOff</code>, <code>OOMKilled</code> 원인 분석, stage · dev는 ArgoCD 배포 이력으로 롤백</li>
-          <li><b>배포 체크리스트 도입</b>: 제 실수로 환경 변수 변경이 누락돼 배포가 실패한 뒤, 팀장과 재발 방지책을 논의해 이후 <b>모든 배포</b>에 적용</li>
-          <li><b>비용 가시화</b>: 태그 없던 AWS 리소스를 전부 정리해 태그를 붙이고 미사용 리소스 정리, Datadog 미사용 지표 수집 정리와 대시보드 작성</li>
-          <li><b>모니터링 비용 PoC</b>: Datadog 일부를 CloudWatch로 옮기는 방안 검토 → Datadog에서만 보이는 지표가 있어 <b>부분 이전</b>으로 결론</li>
-          <li><b>부하 테스트 · 도입 검토</b>: Locust로 피크 시간 스케일링 기준 확인, PostgreSQL 쿼리 성능 테스트, Pulumi(IaC) 도입 검토 (수습 기간 종료로 중단)</li>
-        </ul>
-      </div>
-    </div>
-    <div class="grid" style="gap:14px">
-      <div class="box" style="display:flex;gap:18px;align-items:center">
-        <img src="images/aws-saa.png" alt="" style="width:84px;height:84px;flex-shrink:0">
-        <div>
-          <span class="tag">자격</span>
-          <h3>AWS Certified Solutions Architect – Associate</h3>
-          <p>2026.11 취득 · <a href="https://www.credly.com/badges/1d8d20ce-db7b-4152-bf16-3dc6cd660711/public_url">Credly에서 검증 →</a></p>
-        </div>
-      </div>
-      <div class="box">
-        <span class="tag">그 밖의 자격</span>
-        <ul>
-          <li><b>SQLD</b> · 2021.10</li>
-          <li><b>정보처리기능사</b> · 2020.12</li>
-          <li><b>리눅스마스터 2급</b> · 1차 합격(2026.10), 2차 응시 예정</li>
-          <li><b>네트워크관리사 2급</b> · 필기 합격(2026.11), 실기 응시 예정</li>
-        </ul>
-      </div>
-      <div class="box">
-        <span class="tag">학력</span>
-        <h3>대덕소프트웨어마이스터고등학교</h3>
-        <p>소프트웨어개발과 · 2020.03 ~ 2023.01 졸업</p>
-        <ul style="margin-top:6px">
-          <li>백엔드 개발 공부, 동아리 팀 프로젝트</li>
-        </ul>
-      </div>
-      <div class="box">
-        <span class="tag">교육</span>
-        <h3>SKT ALEPH 국비교육</h3>
-        <p>2026.09 ~ 2026.12 수료 예정 · 네트워크, 접근통제 과목</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═════════ 프로젝트 ═════════ -->
-<section class="panel" id="project" data-title="프로젝트">
-  <h2>Archive Room — 3D 개인 아카이브를 만들고 AWS에서 직접 운영</h2>
-  <p class="lead">읽고, 보고, 들은 기록(책 · 애니 · 영화 · 음악)이 3D 방의 가구로 채워지는 웹 서비스입니다. 지인 <span class="n">4명</span>이 쓰는 공개 서비스라(Google 연동 계정 <span class="n">3개</span>), 이사도 운영도 멈추면 안 되는 조건에서 했습니다.</p>
-  <div class="grid" style="grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:22px;margin-bottom:22px" id="project-top">
-    <a href="https://ddonni.github.io/mysite/"><img src="images/service-room.png" alt="Archive Room의 내 방 화면 — 기록한 작품 포스터가 벽을 채우고 있다" style="width:100%;border-radius:10px;border:1px solid var(--line);display:block"></a>
-    <div class="grid" style="gap:14px;align-content:start">
-      <div class="box"><h3>역할</h3><p>풀스택 · 인프라 · 개인 프로젝트 (2026.09 ~). 서비스 기획은 직접 했고, 구현과 인프라 작업은 AI 코딩 도구(Claude Code)와 함께 진행했습니다.</p></div>
-      <div class="box"><h3>링크</h3><p>서비스 · <a href="https://ddonni.github.io/mysite/">ddonni.github.io/mysite</a><br>GitHub · <a href="https://github.com/ddonni/mysite">mysite</a> · <a href="https://github.com/ddonni/mysite-backend">mysite-backend</a> · <a href="https://github.com/ddonni/mysite-infra">mysite-infra</a></p></div>
-    </div>
-  </div>
-  <div class="grid g2">
+  <div class="grid g2 ba">
     <div class="box">
-      <span class="tag">이전</span>
-      <h3>Render 무료 플랜 + Neon</h3>
-      <ul>
-        <li>15분 쉬면 잠들어서 첫 요청이 <span class="n">22초</span></li>
-        <li>서버도 DB도 미국 오리건 리전 (왕복만 <span class="n">0.17초</span>)</li>
-        <li>서버 안을 볼 수 없어서 장애 원인을 추측만 할 수 있음</li>
-      </ul>
+      <span class="tag">이전 · 2026.09 ~ 10.17</span>
+      <h3>Render 무료 플랜 + Neon — 잠들고, 멀고, 안이 보이지 않는 서버</h3>
+      <p>15분간 요청이 없으면 서버가 잠들어 첫 요청이 <span class="n">22초</span> 걸렸습니다. 로그로 쪼개 보니 전부 앱이 다시 뜨는 시간이었고, 서버·DB가 미국 리전이라 평소에도 느렸습니다. 무엇보다 서버 안을 볼 수 없어 <b>원인을 추측만 할 수 있다</b>는 게 문제였습니다.</p>
     </div>
     <div class="box">
       <span class="tag">이후 · 2026.10.18 전환</span>
-      <h3>AWS 서울 · EC2 한 대 직접 운영</h3>
+      <h3>AWS 서울 · 직접 만든 VPC 위의 EC2 한 대 — 열린 포트는 80/443뿐</h3>
       <ul>
-        <li>직접 만든 VPC, Ubuntu 24.04, PostgreSQL 18, Nginx, systemd</li>
-        <li>전환 절차서와 롤백 계획을 먼저 쓰고 전환, 행 수로 데이터 검증 (rooms <span class="n">26</span> / pages <span class="n">26</span> / records <span class="n">151</span>)</li>
-        <li><span class="n">일주일</span> 병행 운영 후 예전 환경 정리</li>
+        <li><b>RDS 대신 같은 서버의 PostgreSQL</b>: 데이터 8MB에 월 2만 원 대신, 매일 백업과 복구 훈련으로 대비</li>
+        <li><b>롤백 스위치는 서버 바깥(GitHub)에</b>: EC2가 통째로 죽어도 되돌릴 수 있게</li>
+        <li><b>자동 장애 전환은 하지 않음</b>: DB가 두 갈래로 갈라지는 위험 때문에 수동 롤백 + 백업을 선택</li>
       </ul>
     </div>
   </div>
-
-  <p class="section-title">운영하면서 잰 숫자</p>
-  <div class="grid g3">
-    <div class="stat"><div class="num">22.0<small>초</small> → 0.285<small>초</small></div><div class="label">잠든 뒤 첫 요청 (10회 평균)</div><p>22초는 배포 로그로 쪼개 보니 앱 기동 시간이었습니다. 이사 후 남은 0.285초의 <b>87%</b>는 무료 DNS 조회였고, 서버 처리는 <b>0.008초</b>입니다.</p></div>
-    <div class="stat"><div class="num">0.329 → 0.057<small>초</small></div><div class="label">깨어 있을 때 /health</div><p>리전을 오리건에서 서울로 옮겨 왕복 0.17초가 약 0.01초로. 리전 가설을 숫자로 확인했습니다.</p></div>
-    <div class="stat"><div class="num">19<small>초</small></div><div class="label">새벽 자동 재부팅 다운타임</div><p>보안 패치를 위해 매일 04:00 재부팅을 허용하고, 바깥 감시가 이 정도 중단에는 울리지 않게 기준을 정했습니다.</p></div>
-    <div class="stat"><div class="num">24<small>시간</small> / 0.8<small>초</small></div><div class="label">RPO / 백업에서 DB 복원</div><p>매일 03:30 백업, 14일 보관. 새 DB에 복원해 행 수까지 확인했습니다.</p></div>
-    <div class="stat"><div class="num">3<small>초</small></div><div class="label">앱 강제 종료 후 복구</div><p><code>kill -9</code> 후 systemd가 새 프로세스로 다시 띄웁니다.</p></div>
-    <div class="stat"><div class="num">$12<small>/월</small></div><div class="label">운영 비용 (+VAT)</div><p>이 중 퍼블릭 IPv4가 <b>$3.65</b>로 서버 요금의 절반 가까이 됩니다.</p></div>
-  </div>
-  <p class="section-title">스택</p>
-  <p style="color:var(--muted)">FastAPI(Python 3.12) · SQLAlchemy / Alembic · PostgreSQL 18 · WebSocket · S3 · 바닐라 JS + Three.js (GitHub Pages) · pytest 168개</p>
 </section>
 
 <!-- ═════════ 아키텍처 ═════════ -->
 <section class="panel" id="architecture" data-title="아키텍처">
-  <h2>요청이 들어오는 길</h2>
-  <p class="lead">인터넷에 열린 포트는 <span class="n">80/443</span>뿐입니다. SSH(22), 앱(8000), DB(5432)는 밖에서 닿지 않습니다.</p>
+  <h2>아키텍처</h2>
+  <p class="lead">관리형 서비스 없이도 HTTPS, 백업, 키 없는 자동 배포, 바깥 감시까지 서버 한 대에서 직접 갖췄습니다. 같은 색 네모를 따라가면 각 흐름이 어디로 들어와 어디로 나가는지 보입니다.</p>
   <div class="dia">
     <!-- 바깥: 사용자 · GitHub -->
     <div class="dia-out">
+      <div class="flowbox f1"><i class="nb n1">1</i>
       <div class="svc"><span class="ic chip"><svg viewBox="0 0 24 24" fill="none" stroke="#232f3e" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><b>사용자</b><span>브라우저</span></div>
       <div class="svc"><span class="ic chip"><img src="images/icons/github-original.svg" alt=""></span><b>GitHub Pages</b><span>프런트 정적 파일</span></div>
+      </div>
+      <div class="flowbox f3"><i class="nb n3">3</i>
       <div class="svc"><span class="ic chip"><img src="images/icons/githubactions-original.svg" alt=""></span><b>GitHub Actions</b><span>테스트 → 배포</span></div>
       <div class="svc"><span class="ic chip"><svg viewBox="0 0 24 24" fill="none" stroke="#232f3e" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/><path d="M16.5 3.5l1.5 1.5 3-3"/></svg></span><b>관리자</b><span>IAM + MFA</span></div>
+      </div>
     </div>
 
     <!-- AWS Cloud -->
@@ -568,16 +465,14 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
             <div class="g g-subnet">
               <div class="gh"><img src="images/icons/group-Publicsubnet.svg" alt="">퍼블릭 서브넷 · 보안그룹 인바운드 80/443만</div>
               <div class="g g-ec2">
-                <div class="gh"><img src="images/icons/group-EC2instancecontents.svg" alt="">EC2 t4g.micro · Elastic IP</div>
-                <div class="flowrow">
-                  <div class="svc"><span class="ic chip"><img src="images/icons/ubuntu-original.svg" alt=""></span><b>Ubuntu 24.04</b><span>systemd · ufw</span></div>
-                  <span class="ar">→</span>
+                <div class="gh"><img src="images/icons/group-EC2instancecontents.svg" alt="">EC2 t4g.micro · Ubuntu 24.04 · Elastic IP</div>
+                <div class="flowbox f1"><i class="nb n1">1</i><div class="flowrow">
                   <div class="svc"><span class="ic chip"><img src="images/icons/nginx-original.svg" alt=""></span><b>Nginx</b><span>HTTPS · WebSocket</span></div>
-                  <span class="ar">→</span>
+                  <span class="ar">→<small>서버 안으로 전달</small></span>
                   <div class="svc"><span class="ic chip"><img src="images/icons/fastapi-original.svg" alt=""></span><b>FastAPI</b><span>uvicorn · 127.0.0.1</span></div>
-                  <span class="ar">→</span>
+                  <span class="ar">→<small>DB 조회·저장</small></span>
                   <div class="svc"><span class="ic chip"><img src="images/icons/postgresql-original.svg" alt=""></span><b>PostgreSQL 18</b><span>127.0.0.1</span></div>
-                </div>
+                </div></div>
                 <div class="pills">
                   <span>⏱ 백업 타이머 · 매일 03:30</span>
                   <span>📊 자원 검사 · 10분마다</span>
@@ -588,44 +483,62 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
             </div>
           </div>
           <div class="svcrow">
+            <div class="flowbox f2 pair"><i class="nb n2">2</i>
             <div class="svc"><span class="ic"><img src="images/icons/AmazonSimpleStorageService.svg" alt=""></span><b>S3 · 사진</b><span>records/*에 쓰기만</span></div>
             <div class="svc"><span class="ic"><img src="images/icons/AmazonSimpleStorageService.svg" alt=""></span><b>S3 · 백업</b><span>비공개 · 14일 · 삭제 불가</span></div>
+            </div>
+            <div class="flowbox f3 pair"><i class="nb n3">3</i>
             <div class="svc"><span class="ic"><img src="images/icons/AWSIdentityandAccessManagement.svg" alt=""></span><b>IAM</b><span>EC2 역할 · OIDC 역할</span></div>
             <div class="svc"><span class="ic"><img src="images/icons/AWSSystemsManager.svg" alt=""></span><b>Systems Manager</b><span>SSH 대신 접속 · 배포</span></div>
+            </div>
           </div>
         </div>
         <!-- 도쿄 -->
         <div class="g g-region">
           <div class="gh"><img src="images/icons/group-Region.svg" alt="">도쿄 · 바깥 감시</div>
-          <div class="svccol">
-            <div class="svc"><span class="ic"><img src="images/icons/AmazonEventBridge.svg" alt=""></span><b>EventBridge</b><span>5분마다</span></div>
-            <span class="ar down">↓</span>
+          <div class="flowbox f4"><i class="nb n4">4</i><div class="svccol">
+            <div class="svc"><span class="ic"><img src="images/icons/AmazonEventBridge.svg" alt=""></span><b>EventBridge</b><span>스케줄</span></div>
+            <span class="ar down">↓ 5분마다 실행</span>
             <div class="svc"><span class="ic"><img src="images/icons/AWSLambda.svg" alt=""></span><b>Lambda</b><span>/health/db 3번 확인</span></div>
-            <span class="ar down">↓ 실패하면</span>
+            <span class="ar down">↓ 3번 다 실패하면</span>
             <div class="svc"><span class="ic chip"><img src="images/icons/discord.svg" alt=""></span><b>Discord</b><span>알림</span></div>
-          </div>
+          </div></div>
         </div>
       </div>
     </div>
   </div>
 
+  <p class="dia-hint">화살표는 요청·명령이 흐르는 방향입니다.</p>
   <div class="legend">
-    <div><i>1</i><b>요청</b> 사용자 → GitHub Pages에서 화면을 받고, API·WebSocket은 HTTPS로 Nginx → FastAPI → PostgreSQL</div>
-    <div><i>2</i><b>사진</b> 앱이 EC2 역할로 S3에 쓰고, 브라우저는 S3에서 바로 읽음</div>
-    <div><i>3</i><b>배포</b> GitHub Actions → OIDC로 IAM 역할 → Systems Manager 명령 → EC2에서 테스트한 커밋 체크아웃</div>
-    <div><i>4</i><b>감시</b> 도쿄의 EventBridge → Lambda가 서버를 바깥에서 확인, 서버 안에서는 백업 실패·디스크·메모리를 systemd가 감지 → Discord</div>
-  </div>
-  <div class="grid g3" style="margin-top:24px">
-    <div class="box"><h3>키 없는 서버</h3><p>서버에 AWS 액세스 키가 없습니다. 앱과 백업은 EC2 역할의 임시 자격 증명으로 S3에 씁니다.</p></div>
-    <div class="box"><h3>감시자는 다른 리전에</h3><p>서울 리전에 문제가 생겨도 도쿄의 감시자가 알림을 보냅니다.</p></div>
-    <div class="box"><h3>롤백 스위치는 서버 바깥에</h3><p>전환 스위치는 프런트 설정 한 줄(GitHub)이라, EC2가 통째로 죽어도 되돌릴 수 있었습니다.</p></div>
+    <div><i class="nb n1">1</i><b>요청</b> 사용자가 GitHub Pages에서 화면을 받고, API·WebSocket은 HTTPS로 Nginx → FastAPI → PostgreSQL. 밖에서 닿는 건 Nginx(80/443)뿐</div>
+    <div><i class="nb n2">2</i><b>사진 · 백업</b> 앱이 EC2 역할(IAM)로 사진을 S3에 쓰고, 브라우저는 S3에서 바로 읽음. 백업 타이머는 매일 비공개 버킷에 올리고, 서버는 지울 수 없음</div>
+    <div><i class="nb n3">3</i><b>배포 · 접속</b> GitHub Actions가 OIDC로 IAM 역할을 빌려 Systems Manager에 명령 → 서버의 SSM 에이전트가 받아 테스트한 커밋으로 배포. 관리자도 SSH 대신 같은 길로 접속</div>
+    <div><i class="nb n4">4</i><b>감시</b> 도쿄의 EventBridge가 5분마다 Lambda를 실행해 서버를 바깥에서 확인, 서버 안에서는 자원 검사·백업 실패를 감지 → Discord</div>
+</div>
+  <p class="section-title">설계 근거 — 다른 선택지 대신 이렇게 한 이유</p>
+  <div class="grid g3">
+    <div class="box why">
+      <span class="tag">감시 위치</span>
+      <h3>서버 안 감시 대신, 다른 리전(도쿄)의 Lambda</h3>
+      <p>서버가 통째로 죽으면 서버 안에서는 알릴 수 없고, 같은 리전에 두면 리전 장애 때 감시도 같이 멈춥니다. 새벽 재부팅(19초)에는 울리지 않게 20초 간격 3번 모두 실패해야 알립니다.</p>
+    </div>
+    <div class="box why">
+      <span class="tag">실행 방식</span>
+      <h3>Docker 대신 venv + systemd</h3>
+      <p>목표가 리눅스 서비스 운영 자체를 익히는 것이라, 프로세스·계정·권한·로그를 OS 수준에서 직접 다뤘습니다. 대가는 환경 재현성이고, 컨테이너는 로컬 쿠버네티스 실습에서 따로 다뤘습니다.</p>
+    </div>
+    <div class="box why">
+      <span class="tag">서버 주소</span>
+      <h3>IP 직접 대신, 무료 도메인 + 고정 IP</h3>
+      <p>서버를 바꿔도 프런트를 고치지 않으려고 도메인을 쓰고, 비용 때문에 무료 DNS(DuckDNS)를 골랐습니다. 첫 요청의 약 0.25초가 이 DNS 조회라는 걸 측정했지만, 체감 차이에 비해 비용이 커서 감수했습니다.</p>
+    </div>
   </div>
 </section>
 
 <!-- ═════════ 보안 ═════════ -->
 <section class="panel" id="security" data-title="보안">
-  <h2>오래 사는 비밀을 두지 않는다</h2>
-  <p class="lead">"털려도 피해가 작게"를 기준으로, 사람과 기계의 권한을 나누고 열린 문을 줄였습니다.</p>
+  <h2>보안</h2>
+  <p class="lead"><b>오래 사는 비밀을 두지 않습니다.</b> "털려도 피해가 작게"를 기준으로, 사람과 기계의 권한을 나누고 열린 문을 줄였습니다.</p>
   <div class="grid g2">
     <div class="box">
       <h3>접속과 권한</h3>
@@ -650,30 +563,63 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
 
 <!-- ═════════ 자동화 ═════════ -->
 <section class="panel" id="automation" data-title="자동화">
-  <h2>테스트한 그 커밋만 배포한다</h2>
-  <p class="lead">main에 push하면 테스트를 통과한 커밋만 서버에 올라갑니다. GitHub에 AWS 키가 없고, 서버에 SSH 포트도 없습니다.</p>
-  <div class="flow">
-    <div class="step"><b>push (main)</b><span>GitHub Actions</span></div>
-    <div class="step"><b>pytest 168개</b><span>실패하면 여기서 끝</span></div>
-    <div class="step"><b>OIDC</b><span>임시 자격 증명</span></div>
-    <div class="step"><b>SSM 명령</b><span>이 인스턴스 하나만</span></div>
-    <div class="step"><b>배포 스크립트</b><span>SHA 검사 · flock · checkout</span></div>
-    <div class="step"><b>/health/db</b><span>20초 간격 3번</span></div>
-    <div class="step"><b>실패 시 알림</b><span>디스코드</span></div>
+  <h2>자동화</h2>
+  <p class="lead"><b>테스트한 그 커밋만 배포합니다.</b> main에 push하면 테스트를 통과한 커밋만 서버에 올라갑니다. GitHub에 AWS 키가 없고, 서버에 SSH 포트도 없습니다.</p>
+  <div class="cd">
+    <div class="g g-gh">
+      <div class="gh" style="padding:6px 10px">GitHub</div>
+      <div class="flowrow">
+        <div class="svc"><span class="ic chip"><img src="images/icons/github-original.svg" alt=""></span><b>push</b><span>main 브랜치</span></div>
+        <span class="ar">→</span>
+        <div class="svc"><span class="ic chip"><img src="images/icons/githubactions-original.svg" alt=""></span><b>test 잡</b><span>pytest 168개<br>실패하면 여기서 끝</span></div>
+        <span class="ar">→<small>통과하면</small></span>
+        <div class="svc"><span class="ic chip"><img src="images/icons/githubactions-original.svg" alt=""></span><b>deploy 잡</b><span>한 번에 하나씩</span></div>
+      </div>
+    </div>
+    <span class="ar cd-ar">→<small>OIDC 토큰</small></span>
+    <div class="g g-region">
+      <div class="gh"><img src="images/icons/group-Region.svg" alt="">AWS 서울</div>
+      <div class="flowrow">
+        <div class="svc"><span class="ic"><img src="images/icons/AWSIdentityandAccessManagement.svg" alt=""></span><b>IAM 역할</b><span>main만 · 임시 권한</span></div>
+        <span class="ar">→</span>
+        <div class="svc"><span class="ic"><img src="images/icons/AWSSystemsManager.svg" alt=""></span><b>Systems Manager</b><span>명령 전달<br>이 인스턴스만</span></div>
+        <span class="ar">→<small>SHA 전달</small></span>
+        <div class="svc"><span class="ic"><img src="images/icons/AmazonEC2.svg" alt=""></span><b>EC2 배포 스크립트</b><span>SHA 검사 · checkout<br>· 재시작</span></div>
+      </div>
+    </div>
+    <span class="ar cd-ar">→<small>배포 후</small></span>
+    <div class="g g-check">
+      <div class="gh">확인</div>
+      <div class="svccol">
+        <div class="svc"><span class="ic chip"><svg viewBox="0 0 24 24" fill="none" stroke="#1d7a4f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span><b>/health/db</b><span>20초 간격 3번</span></div>
+        <span class="ar down">↓ 3번 다 실패하면</span>
+        <div class="svc"><span class="ic chip"><img src="images/icons/discord.svg" alt=""></span><b>Discord</b><span>배포 실패 알림</span></div>
+      </div>
+    </div>
   </div>
-  <div class="grid g2">
+  <div class="grid g3">
     <div class="box">
-      <h3>CI/CD에서 정한 것</h3>
+      <h3>GitHub Actions 워크플로에서 정한 것</h3>
       <ul>
-        <li><code>git pull</code>이 아니라 테스트한 SHA로 <code>checkout</code> → 테스트 중 main이 바뀌어도 테스트 안 된 코드는 안 올라감</li>
+        <li><b>잡 2개</b>: <code>test</code>는 PR과 push 모두, <code>deploy</code>는 테스트 통과 + main push일 때만(<code>needs: test</code>)</li>
+        <li><b>테스트한 커밋만</b>: <code>GITHUB_SHA</code>를 서버에 넘겨 그 커밋으로 <code>checkout</code>. <code>git pull</code>이면 테스트 중 들어온 커밋까지 올라감</li>
+        <li><b>배포는 하나씩</b>: <code>concurrency</code>로 차례대로 실행해, 연달아 push해도 늦게 시작한 배포가 덮어쓰지 않음</li>
+        <li><b>Secrets에 AWS 키 없음</b>: <code>id-token: write</code>로 OIDC 토큰만 받아 역할을 빌림</li>
+        <li><b>알림은 배포 실패만</b>: 테스트 실패는 운영 장애가 아니라 GitHub 메일로 충분</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>서버의 배포 스크립트</h3>
+      <ul>
         <li>SHA는 <b>40자리 16진수</b>만 받고(명령 주입 방지), main에 속한 커밋인지 확인</li>
+        <li><code>flock</code>으로 서버에서도 배포는 한 번에 하나</li>
         <li>자동 롤백은 하지 않음: DB 마이그레이션이 든 배포는 코드만 되돌리면 앱이 못 뜸</li>
       </ul>
     </div>
     <div class="box">
       <h3>Terraform: 새로 만들지 않고 import</h3>
       <ul>
-        <li>운영 중인 인프라 <b>17개</b>를 <code>import</code> → 초안 생성 → 다듬기 → <code>plan</code> <b>No changes</b>, 서버 재시작 <b>0번</b></li>
+        <li>운영 중인 인프라 <b>17개</b>를 <code>import</code> → <code>plan</code> <b>No changes</b>, 서버 재시작 <b>0번</b></li>
         <li>바꾸면 교체(<code>-/+</code>)되는 값은 지금 값 그대로, 운영 서버에는 <code>prevent_destroy</code></li>
         <li>PC에 키를 남기지 않으려고 CloudShell에서 실행, state는 S3 + 잠금</li>
       </ul>
@@ -698,9 +644,9 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
 <!-- ═════════ 문제 해결 ═════════ -->
 <section class="panel" id="troubleshooting" data-title="문제 해결">
   <h2>문제 해결</h2>
-  <p class="lead">추측에서 멈추지 않고, 로그와 숫자로 원인을 좁히고, 고치기 전과 후를 같은 조건에서 비교했습니다. 왼쪽에서 사례를 고르세요.</p>
+  <p class="lead">추측에서 멈추지 않고, 로그와 숫자로 원인을 좁히고, 고치기 전과 후를 같은 조건에서 비교했습니다.</p>
   <div class="ts">
-    <div class="case-list" role="tablist" aria-label="사례"></div>
+    <div class="case-list" aria-label="사례 바로가기"></div>
     <div class="cases">
 
       <!-- 이사 -->
@@ -974,8 +920,8 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
 
 <!-- ═════════ 쿠버네티스 ═════════ -->
 <section class="panel" id="k8s" data-title="쿠버네티스 실험">
-  <h2>실험: DB를 멈추면 쿠버네티스는 어떻게 하나</h2>
-  <p class="lead">같은 앱과 DB를 PC의 kind 클러스터에 올리고, Prometheus·Grafana로 보면서 EC2 때(#11)와 같은 장애를 일으켰습니다. 실행 전에 예측을 먼저 적었습니다.</p>
+  <h2>쿠버네티스 실험</h2>
+  <p class="lead"><b>DB를 멈추면 쿠버네티스는 어떻게 할까?</b> 같은 앱과 DB를 PC의 kind 클러스터에 올리고, Prometheus·Grafana로 보면서 EC2 때(#11)와 같은 장애를 일으켰습니다. 실행 전에 예측을 먼저 적었습니다.</p>
   <div class="grid g4" style="margin-bottom:22px">
     <div class="stat"><div class="num">12<small>분</small></div><div class="label">DB 중지 시간</div><p><code>scale statefulset postgres --replicas=0</code></p></div>
     <div class="stat"><div class="num">2 / 5</div><div class="label">틀린 예측</div><p>틀린 곳에서 요청 경로를 다시 배움</p></div>
@@ -1000,15 +946,79 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
   </div>
 </section>
 
-<!-- ═════════ 일하는 방식 ═════════ -->
-<section class="panel" id="approach" data-title="일하는 방식">
-  <h2>일하는 방식</h2>
-  <p class="lead">운영하면서 생긴 습관입니다.</p>
-  <div class="grid g2">
-    <div class="box"><h3>바꾸기 전에 되돌리는 법부터</h3><p>전환 전에 절차서와 롤백 계획을 먼저 썼고, 되돌릴 수 없는 작업(디스크 확장)은 방법만 정리했습니다.</p></div>
-    <div class="box"><h3>예측하고, 일부러 고장 낸다</h3><p>DB 중지, 디스크 100%를 일으키기 전에 결과를 먼저 적고 비교했습니다. 틀린 예측과 끝까지 읽은 로그에서 숨은 문제를 찾았습니다.</p></div>
-    <div class="box"><h3>고치기 전에도 재현한다</h3><p>"고쳤더니 됐다"로 끝내지 않고, 고치기 전 버전에서 같은 에러가 나는지까지 확인합니다.</p></div>
-    <div class="box"><h3>AI와 함께, 진단은 점점 직접</h3><p>구현과 인프라 작업은 Claude Code와 함께 했습니다. 초기 장애 실험은 AI가 원인 분석을 주도했는데, "내가 해결한 게 없다"는 걸 깨닫고 사진 버킷 이전 장애(#13)부터는 진단을 직접 이끌었습니다. 쓰인 코드는 한 줄씩 설명할 수 있게 하고, AI의 제안도 실제 값으로 확인합니다.</p></div>
+<!-- ═════════ 경력 ═════════ -->
+<section class="panel" id="career" data-title="경력">
+  <h2>경력</h2>
+  <p class="lead">쿠버네티스 위의 서비스를 운영한 실무 경험이 있고, 지금은 서버 한 대를 바닥부터 운영하며 기본기를 다지고 있습니다.</p>
+  <div class="grid g2" style="align-items:start">
+    <div class="timeline">
+      <div class="tl">
+        <div class="date">2026.09 ~ 현재</div>
+        <h3>개인 프로젝트 · Archive Room 개발·운영</h3>
+        <ul>
+          <li>서비스 개발, AWS 이전, 운영, 자동화를 혼자 진행</li>
+          <li>운영 중 장애·실험 15건을 기록 (<a href="#troubleshooting">문제 해결</a>)</li>
+        </ul>
+      </div>
+      <div class="tl">
+        <div class="date">2026.09 ~ 2026.12</div>
+        <h3>SKT ALEPH 교육 과정</h3>
+      </div>
+      <div class="tl">
+        <div class="date">2025.02 ~ 2026.08</div>
+        <h3>군 복무</h3>
+      </div>
+      <div class="tl">
+        <div class="date">2024.01 ~ 2025.01</div>
+        <h3>버거킹 아르바이트</h3>
+      </div>
+      <div class="tl">
+        <div class="date">2022.07 ~ 2023.02</div>
+        <h3>㈜큐피스트 · DevOps 엔지니어</h3>
+        <p style="color:var(--muted);font-size:14.5px;margin-bottom:6px">소개팅 앱 서비스(iOS · Android · Web) · DevOps 팀 <span class="n">3명</span>(팀장 포함) · 개발자 <span class="n">10~15명</span></p>
+        <ul>
+          <li><b>EKS(Fargate) 기반 서비스 운영</b>: NestJS API, 워커, 웹 서버를 prod · stage · dev로 분리 운영, 환경별 매니페스트를 Git으로 관리(GitOps)</li>
+          <li><b>배포 파이프라인</b>: GitHub Actions(이미지 빌드 → ECR → 매니페스트 태그를 커밋 SHA로 자동 커밋) → ArgoCD 동기화 → Argo Rollouts 블루/그린 (prod는 확인 후 수동 전환)</li>
+          <li><b>배포 장애 대응</b>: <code>CrashLoopBackOff</code>, <code>ImagePullBackOff</code>, <code>OOMKilled</code> 원인 분석, stage · dev는 ArgoCD 배포 이력으로 롤백</li>
+          <li><b>배포 체크리스트 도입</b>: 제 실수로 환경 변수 변경이 누락돼 배포가 실패한 뒤, 팀장과 재발 방지책을 논의해 이후 <b>모든 배포</b>에 적용</li>
+          <li><b>비용 가시화</b>: 태그 없던 AWS 리소스를 전부 정리해 태그를 붙이고 미사용 리소스 정리, Datadog 미사용 지표 수집 정리와 대시보드 작성</li>
+          <li><b>모니터링 비용 PoC</b>: Datadog 일부를 CloudWatch로 옮기는 방안 검토 → Datadog에서만 보이는 지표가 있어 <b>부분 이전</b>으로 결론</li>
+          <li><b>부하 테스트 · 도입 검토</b>: Locust로 피크 시간 스케일링 기준 확인, PostgreSQL 쿼리 성능 테스트, Pulumi(IaC) 도입 검토 (수습 기간 종료로 중단)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid" style="gap:14px">
+      <div class="box" style="display:flex;gap:18px;align-items:center">
+        <img src="images/aws-saa.png" alt="" style="width:84px;height:84px;flex-shrink:0">
+        <div>
+          <span class="tag">자격</span>
+          <h3>AWS Certified Solutions Architect – Associate</h3>
+          <p>2026.11 취득 · <a href="https://www.credly.com/badges/1d8d20ce-db7b-4152-bf16-3dc6cd660711/public_url">Credly에서 검증 →</a></p>
+        </div>
+      </div>
+      <div class="box">
+        <span class="tag">그 밖의 자격</span>
+        <ul>
+          <li><b>SQLD</b> · 2021.10</li>
+          <li><b>정보처리기능사</b> · 2020.12</li>
+          <li><b>리눅스마스터 2급</b> · 1차 합격(2026.10), 2차 응시 예정</li>
+          <li><b>네트워크관리사 2급</b> · 필기 합격(2026.11), 실기 응시 예정</li>
+        </ul>
+      </div>
+      <div class="box">
+        <span class="tag">학력</span>
+        <h3>대덕소프트웨어마이스터고등학교</h3>
+        <p>소프트웨어개발과 · 2020.03 ~ 2023.01 졸업</p>
+        <ul style="margin-top:6px">
+          <li>백엔드 개발 공부, 동아리 팀 프로젝트</li>
+        </ul>
+      </div>
+      <div class="box">
+        <span class="tag">교육</span>
+        <h3>SKT ALEPH 국비교육</h3>
+        <p>2026.09 ~ 2026.12 수료 예정 · 네트워크, 접근통제 과목</p>
+      </div>
+    </div>
   </div>
   <p class="section-title">연락처</p>
   <div class="btns">
@@ -1020,82 +1030,47 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
   </div>
 </section>
 
-<div class="pager">
-  <button class="prev" type="button"><small>← 이전</small><b></b></button>
-  <button class="next" type="button"><small>다음 →</small><b></b></button>
-</div>
-<p class="keys">키보드 ← → 로도 넘길 수 있습니다</p>
 </main>
 
 <script>
 (function () {
   const panels = Array.from(document.querySelectorAll('.panel'));
   const tabs = document.querySelector('nav.tabs');
-  const prev = document.querySelector('.pager .prev');
-  const next = document.querySelector('.pager .next');
-  let cur = 0;
 
-  const buttons = panels.map((p, i) => {
+  // 메뉴: 누르면 그 섹션으로 스크롤
+  const buttons = panels.map(p => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.setAttribute('role', 'tab');
     b.textContent = p.dataset.title;
-    b.addEventListener('click', () => show(i, true));
+    b.addEventListener('click', () => {
+      p.scrollIntoView({ behavior: 'smooth' });
+      history.replaceState(null, '', '#' + p.id);
+    });
     tabs.appendChild(b);
     return b;
   });
 
-  function show(i, push) {
-    cur = Math.max(0, Math.min(panels.length - 1, i));
-    panels.forEach((p, j) => p.classList.toggle('on', j === cur));
-    buttons.forEach((b, j) => b.setAttribute('aria-selected', j === cur));
-    buttons[cur].scrollIntoView({ block: 'nearest', inline: 'center' });
-    prev.hidden = cur === 0;
-    next.hidden = cur === panels.length - 1;
-    if (!prev.hidden) prev.querySelector('b').textContent = panels[cur - 1].dataset.title;
-    if (!next.hidden) next.querySelector('b').textContent = panels[cur + 1].dataset.title;
-    if (push) history.replaceState(null, '', '#' + panels[cur].id);
-    window.scrollTo(0, 0);
+  // 지금 보고 있는 섹션을 메뉴에 표시
+  function mark() {
+    const line = document.querySelector('header.top').offsetHeight + 40;
+    let cur = 0;
+    panels.forEach((p, i) => { if (p.getBoundingClientRect().top <= line) cur = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = panels.length - 1;
+    buttons.forEach((b, i) => b.setAttribute('aria-selected', i === cur));
   }
-  prev.addEventListener('click', () => show(cur - 1, true));
-  next.addEventListener('click', () => show(cur + 1, true));
+  window.addEventListener('scroll', mark, { passive: true });
+  mark();
 
-  // 문제 해결: 사례 목록
-  const cases = Array.from(document.querySelectorAll('.case'));
+  // 문제 해결: 사례 바로가기
   const list = document.querySelector('.case-list');
-  const caseBtns = cases.map((c, i) => {
+  document.querySelectorAll('.case').forEach(c => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.setAttribute('role', 'tab');
     b.innerHTML = '<small></small><span class="t"></span>';
     b.querySelector('small').textContent = c.dataset.sub;
     b.querySelector('.t').textContent = c.dataset.label;
-    b.addEventListener('click', () => showCase(i));
+    b.addEventListener('click', () => c.scrollIntoView({ behavior: 'smooth' }));
     list.appendChild(b);
-    return b;
-  });
-  function showCase(i) {
-    cases.forEach((c, j) => c.classList.toggle('on', j === i));
-    caseBtns.forEach((b, j) => b.setAttribute('aria-selected', j === i));
-    const top = document.querySelector('#troubleshooting').getBoundingClientRect().top;
-    if (top < 0) window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-  showCase(0);
-
-  // 주소의 #으로 시작 탭 정하기 (#troubleshooting 같은 링크를 공유할 수 있게)
-  function fromHash() {
-    const id = location.hash.slice(1);
-    const i = panels.findIndex(p => p.id === id);
-    show(i >= 0 ? i : 0, false);
-  }
-  window.addEventListener('hashchange', fromHash);
-  fromHash();
-
-  document.addEventListener('keydown', e => {
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
-    if (/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) return;
-    if (e.key === 'ArrowRight') show(cur + 1, true);
-    if (e.key === 'ArrowLeft') show(cur - 1, true);
   });
 })();
 </script>
