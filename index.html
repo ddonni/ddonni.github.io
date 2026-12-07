@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>포트폴리오 — 서버·클라우드 엔지니어</title>
+<title>곽도현 포트폴리오 — DevOps 엔지니어</title>
 <meta name="description" content="직접 만든 서비스를 AWS 서버에 올려 운영하며 겪은 설계·장애·자동화 기록">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -318,11 +318,7 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
 .case h3 { font-size: 25px; font-weight: 800; margin: 4px 0 6px; }
 .case .box h3 { font-size: 17px; margin: 0 0 6px; }
 .case .one { font-size: 17px; color: var(--muted); margin-bottom: 20px; }
-.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 24px; }
-.metric { background: var(--hl-soft); border-radius: 10px; padding: 14px 16px; }
-.metric .v { font-size: 30px; font-weight: 800; color: var(--hl); line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.metric .v small { font-size: 15px; font-weight: 700; }
-.metric .k { font-size: 14px; margin-top: 4px; }
+.case .n { color: inherit; font-weight: inherit; }
 .steps { display: grid; grid-template-columns: 120px minmax(0, 1fr); border-top: 1px solid var(--line); }
 .steps > dt, .steps > dd { padding: 14px 0; border-bottom: 1px solid var(--line); margin: 0; }
 .steps > dt { font-weight: 800; font-size: 14px; color: var(--accent); }
@@ -330,7 +326,7 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
 .steps > dd li { margin: 3px 0; }
 .steps .table-wrap { margin-top: 10px; }
 .learn { margin-top: 20px; background: var(--soft); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 14px 18px; }
-.learn b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 4px; }
+.learn > b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 4px; }
 .learn ul { margin: 0; padding-left: 18px; }
 .panel > .learn { margin: 18px 0 8px; }
 .learn p { color: var(--muted); font-size: 15px; }
@@ -369,7 +365,6 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
   .chain { flex-direction: column; align-items: stretch; }
   .chain .arrow { text-align: center; transform: rotate(90deg); }
   .stat .num { font-size: 28px; }
-  .metric .v { font-size: 26px; }
   .case h3 { font-size: 21px; }
   .steps { grid-template-columns: 1fr; }
   .steps > dt { padding-bottom: 0; border-bottom: 0; }
@@ -405,6 +400,7 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
     <div>
       <h1>곽도현<span class="role">DevOps / Cloud Engineer</span></h1>
       <p class="pitch"><b>장애를 기다리지 않고 먼저 일으켜 봅니다.</b><br>운영 중인 서버에서 DB를 일부러 멈춰 보고, DB가 죽어도 "정상"이라고 답하던 헬스체크를 찾아 고쳤습니다.</p>
+      <p class="links" style="margin-bottom:16px">전 큐피스트 DevOps 팀 · 소개팅 앱 ENFPY의 EKS 서비스 배포·운영</p>
       <div class="btns">
         <a class="primary" href="#troubleshooting">문제 해결 사례 보기</a>
         <a href="mailto:kwakdh25@gmail.com">✉ kwakdh25@gmail.com</a>
@@ -419,17 +415,15 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
       <p class="section-title">대표 프로젝트</p>
       <h2>Archive Room</h2>
       <p class="lead">책·애니·영화·음악 취향을 한 곳에 모아 링크 하나로 보여 주는 웹 서비스입니다.</p>
-      <p class="links">기획 · 개발 · 인프라 · 운영 1인 (2026.09 ~)<br>서비스 · <a href="https://ddonni.github.io/mysite/">ddonni.github.io/mysite</a> · GitHub · <a href="https://github.com/ddonni/mysite">mysite</a> · <a href="https://github.com/ddonni/mysite-backend">mysite-backend</a> · <a href="https://github.com/ddonni/mysite-infra">mysite-infra</a></p>
+      <p class="links">기획 · 개발 · 인프라 · 운영 1인 · AI 코딩 도구 활용 (2026.09 ~)<br>서비스 · <a href="https://ddonni.github.io/mysite/">ddonni.github.io/mysite</a> · GitHub · <a href="https://github.com/ddonni/mysite">mysite</a> · <a href="https://github.com/ddonni/mysite-backend">mysite-backend</a> · <a href="https://github.com/ddonni/mysite-infra">mysite-infra</a></p>
     </div>
     <a class="shot" href="https://ddonni.github.io/mysite/"><img src="images/service-room.png" alt="Archive Room 서비스 화면"></a>
   </div>
 
   <p class="section-title">주요 성과</p>
-  <div class="grid g4">
+  <div class="grid g2">
     <div class="stat"><div class="num">22.0→0.285<small>초</small></div><div class="label">잠든 뒤 첫 요청 시간</div><p>남은 시간도 쪼개 보니 87%가 DNS 조회, 서버 처리는 0.008초</p></div>
-    <div class="stat"><div class="num">0<small>개</small></div><div class="label">서버의 AWS 키 · SSH 포트</div><p>EC2 역할 · GitHub OIDC · SSM(IAM + MFA)만 사용</p></div>
     <div class="stat"><div class="num">0.8<small>초</small></div><div class="label">백업에서 DB 복원</div><p>서버는 백업을 지울 수 없음. 실제로 복원해 행 수까지 확인</p></div>
-    <div class="stat"><div class="num">$12<small>/월</small></div><div class="label">운영 비용 (+VAT)</div><p>NAT 게이트웨이 · RDS 없이, 더 싼 ARM 인스턴스로</p></div>
   </div>
 
   <div class="grid ba">
@@ -444,8 +438,8 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
       <h3>AWS 서울 · 직접 만든 VPC 위의 EC2 한 대 — 열린 포트는 80/443뿐</h3>
       <ul>
         <li><b>RDS 대신 같은 서버의 PostgreSQL</b>: 데이터 8MB에 월 2만 원 대신, 매일 백업과 복구 훈련으로 대비</li>
-        <li><b>롤백 스위치는 서버 바깥(GitHub)에</b>: EC2가 통째로 죽어도 되돌릴 수 있게</li>
-        <li><b>자동 장애 전환은 하지 않음</b>: DB가 두 갈래로 갈라지는 위험 때문에 수동 롤백 + 백업을 선택</li>
+        <li><b>전환할 때 롤백 스위치는 서버 바깥(GitHub)에</b>: 일주일 병행 운영한 뒤 예전 서버를 정리. 지금은 S3 백업으로 복구</li>
+        <li><b>자동 장애 전환은 하지 않음</b>: DB가 두 갈래로 갈라지는 위험 때문에 제외</li>
       </ul>
     </div>
   </div>
@@ -561,6 +555,7 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
         <li><b>SSH 없음</b>: 22번을 닫고 sshd도 끔. 접속은 SSM Session Manager (IAM + MFA, CloudTrail 기록)</li>
         <li><b>키 없음</b>: 서버는 EC2 역할, 배포는 GitHub OIDC로 임시 자격 증명만</li>
         <li><b>최소 권한</b>: 사진은 <code>records/*</code>에 쓰기만, 백업은 삭제 권한 없음, 배포 역할은 이 레포 main 브랜치 · 이 인스턴스 하나만</li>
+        <li><b>비밀 값은 Parameter Store에</b>: DB 주소 등 4개를 암호화해 보관. 앱이 시작될 때 받아 메모리(<code>/run</code>)에만 두고, 못 받으면 앱을 띄우지 않음</li>
         <li><b>IMDSv2만 허용</b>: SSRF로 역할 자격 증명이 새는 것을 막음 (토큰 없이 401 확인)</li>
       </ul>
     </div>
@@ -579,14 +574,14 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
 <!-- ═════════ 자동화 ═════════ -->
 <section class="panel" id="automation" data-title="자동화">
   <h2>자동화</h2>
-  <p class="lead"><b>테스트를 통과한 커밋만 배포합니다.</b><br>main에 push하면 pytest 168개를 먼저 돌리고, 모두 통과해야 서버에 올라갑니다.<br>GitHub에 AWS 키가 없고, 서버에 SSH 포트도 없습니다.</p>
+  <p class="lead"><b>테스트를 통과한 커밋만 배포합니다.</b><br>main에 push하면 pytest 186개를 먼저 돌리고, 모두 통과해야 서버에 올라갑니다.<br>GitHub에 AWS 키가 없고, 서버에 SSH 포트도 없습니다.</p>
   <div class="cd">
     <div class="g g-gh">
       <div class="gh" style="padding:6px 10px">GitHub</div>
       <div class="flowrow">
         <div class="svc"><span class="ic chip"><img src="images/icons/github-original.svg" alt=""></span><b>push</b><span>main 브랜치</span></div>
         <span class="ar">→</span>
-        <div class="svc"><span class="ic chip"><img src="images/icons/githubactions-original.svg" alt=""></span><b>test 잡</b><span>pytest 168개<br>실패하면 여기서 끝</span></div>
+        <div class="svc"><span class="ic chip"><img src="images/icons/githubactions-original.svg" alt=""></span><b>test 잡</b><span>pytest 186개<br>실패하면 여기서 끝</span></div>
         <span class="ar">→<small>통과하면</small></span>
         <div class="svc"><span class="ic chip"><img src="images/icons/githubactions-original.svg" alt=""></span><b>deploy 잡</b><span>한 번에 하나씩</span></div>
       </div>
@@ -664,16 +659,35 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
     <div class="case-list" aria-label="사례 바로가기"></div>
     <div class="cases">
 
+      <!-- #16 -->
+      <article class="case" id="c16" data-label="새벽 장애 3시간 42분" data-sub="#16 · 실제 장애">
+        <div class="meta"><span class="proj">Archive Room</span>#16 · 2026-12-02 · 실제 운영 장애</div>
+        <h3>시험하지 않은 설정을 새벽 자동 업데이트가 적용</h3>
+        <p class="one">제 실수로 서비스가 3시간 42분 멈췄습니다.<br>대응을 늦게 시작했고, 진단을 시작한 뒤에는 로그를 따라가 약 13분 만에 이전 설정으로 복구했습니다.</p>
+        <dl class="steps">
+          <dt>증상</dt><dd>06:24에 장애가 시작되고 약 5분 뒤부터 바깥 감시가 5분마다 502를 알림. 사이트에서는 데이터가 없는 빈 방만 보임</dd>
+          <dt>확인한 것</dt><dd><ul>
+            <li>Nginx <code>error.log</code>: <code>111: Connection refused</code> → 앱이 떠 있지 않음</li>
+            <li><code>systemctl status</code>: 앱은 시작 실패를 반복, PostgreSQL은 정상</li>
+            <li><code>journalctl</code>: <code>Could not parse SQLAlchemy URL from string '['Value']'</code> → DB 주소에 잘못된 값</li>
+            <li><code>apt/history.log</code>: 06:24 python3.12 자동 업데이트 → 앱이 재시작된 이유</li>
+          </ul></dd>
+          <dt>원인</dt><dd>비밀 값을 Parameter Store로 옮기던 중, 값을 잘못 쓰는 스크립트와 systemd 설정을 시험하지 않고 남겨 둠. 자동 업데이트가 앱을 재시작하면서 그 설정이 처음 적용됨</dd>
+          <dt>해결</dt><dd>새 설정을 빼고 이전 방식으로 먼저 복구한 뒤 스크립트를 수정</dd>
+          <dt>검증</dt><dd>다시 적용한 뒤 값 4개를 출력하지 않고 해시로 비교, 재부팅 후 정상 기동, 권한을 빼면 스크립트가 실패로 끝나는 것까지 확인</dd>
+        </dl>
+        <div class="learn"><b>배운 점</b><ul>
+          <li>저장한 설정은 언제든 적용될 수 있다. 작업을 멈추기 전에 시험하지 않은 변경이 남았는지 확인한다</li>
+          <li>무엇을 바꾸는지 설명할 수 없는 명령은 실행하지 않는다</li>
+        </ul></div>
+        <a class="source" href="https://github.com/ddonni/mysite-infra/blob/main/TROUBLESHOOTING.md">원본 기록 (#16) →</a>
+      </article>
+
       <!-- #11 -->
       <article class="case" id="c11" data-label="DB를 멈추면?" data-sub="#11 · 장애 실험">
         <div class="meta"><span class="proj">Archive Room</span>#11 · 2026-10-19 · 일부러 일으킨 장애 (DB 약 3초 중지)</div>
         <h3>거짓말하는 /health, 엉뚱한 SSL 에러</h3>
         <p class="one">예측은 다 맞았지만, 로그를 끝까지 읽다가 평소에 숨어 있던 문제를 찾았습니다.</p>
-        <div class="metrics">
-          <div class="metric"><div class="v">4 / 4</div><div class="k">예측 적중</div></div>
-          <div class="metric"><div class="v">200</div><div class="k">DB가 죽었는데도 <code>/health</code>는 healthy</div></div>
-          <div class="metric"><div class="v">매 연결 1회</div><div class="k">평소에도 실패하던 SSL 시도</div></div>
-        </div>
         <dl class="steps">
           <dt>발견 1</dt><dd>핵심 기능이 다 실패하는데 <code>/health</code>는 200. 이것만 감시하면 장애를 놓친다 → <code>/health</code>(프로세스)와 <code>/health/db</code>(DB까지, 503)로 나눔</dd>
           <dt>발견 2</dt><dd><ul>
@@ -695,11 +709,6 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
         <div class="meta"><span class="proj">Archive Room</span>#15 · 2026-10-28 · 첫 자동 배포</div>
         <h3>정책은 맞는데 GitHub Actions가 AWS 역할을 못 빌림</h3>
         <p class="one">정책을 다시 읽는 대신, CloudTrail에서 실제로 들어온 값을 보고 비교했습니다.</p>
-        <div class="metrics">
-          <div class="metric"><div class="v">2<small>분</small> 33<small>초</small></div><div class="k">재시도 끝에 실패. 서버에는 명령이 가지 않음</div></div>
-          <div class="metric"><div class="v">1<small>줄</small></div><div class="k">신뢰 정책의 <code>sub</code> 조건만 수정</div></div>
-          <div class="metric"><div class="v">덤</div><div class="k">배포 실패 알림이 실제로 도착하는 것까지 확인</div></div>
-        </div>
         <dl class="steps">
           <dt>증상</dt><dd><code>Not authorized to perform sts:AssumeRoleWithWebIdentity</code></dd>
           <dt>확인한 것</dt><dd><ul>
@@ -714,7 +723,7 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
             </table></div>
           </dd>
           <dt>원인</dt><dd>GitHub가 <code>sub</code>에 고유 ID를 붙여 보냄. 같은 이름으로 레포를 새로 만들어도 이 역할을 빌릴 수 없게 하는 장치인데, 대부분의 문서는 옛 형식</dd>
-          <dt>해결</dt><dd>신뢰 정책의 <code>sub</code>를 실제 값으로 바꾸고 Re-run → 성공</dd>
+          <dt>해결</dt><dd>신뢰 정책의 <code>sub</code>를 실제 값으로 바꾸고 Re-run → 성공. 첫 실패 때 디스코드 배포 실패 알림도 정상 도착</dd>
         </dl>
         <div class="learn"><b>배운 점</b><ul>
           <li><code>AccessDenied</code>는 무엇이 틀렸는지 일부러 알려 주지 않는다. 문서를 믿기 전에 실제로 온 값을 본다</li>
@@ -727,11 +736,6 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
         <div class="meta"><span class="proj">Archive Room</span>#7 · 2026-10-17 · 데이터 이전 중</div>
         <h3>운영 DB 비밀번호 노출 → 교체, 예전 값 거절까지 확인</h3>
         <p class="one">"지운다"가 아니라 "교체한다"가 근본 대응이라는 걸 직접 겪었습니다.</p>
-        <div class="metrics">
-          <div class="metric"><div class="v">2<small>번</small></div><div class="k">노출 (대화창, 셸 기록)</div></div>
-          <div class="metric"><div class="v">200</div><div class="k">교체 직후 운영 사이트 정상</div></div>
-          <div class="metric"><div class="v">거절</div><div class="k">예전 비밀번호로 접속 → <code>authentication failed</code></div></div>
-        </div>
         <dl class="steps">
           <dt>상황</dt><dd>덤프 명령을 짜다가 접속 주소를 비밀번호째 붙여넣었고, 프롬프트가 뜨기 전에 붙여넣어 셸 기록에도 남음. 운영 서버가 같은 비밀번호를 쓰고 있었음</dd>
           <dt>대응</dt><dd><ul>
@@ -748,17 +752,13 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
         <a class="source" href="https://github.com/ddonni/mysite-infra/blob/main/TROUBLESHOOTING.md">원본 기록 (#7) →</a>
       </article>
 
+      <details class="more-cases">
+        <summary>다른 사례 7건 더 보기 <small>디스크 100% · 첫 요청 22초 · 가끔 나는 500 · 사진 CORS · 파드 경쟁 조건 · 쿠버네티스 장애 실험 · 무한 재시작</small></summary>
       <!-- #12 -->
       <article class="case" id="c12" data-label="디스크 100%" data-sub="#12 · 장애 실험">
         <div class="meta"><span class="proj">Archive Room</span>#12 · 2026-10-19 · 일부러 일으킨 장애 (운영 중 약 3분)</div>
         <h3>디스크 100% — 500을 낸 건 앱이 아니라 Nginx</h3>
         <p class="one">예측 4개 중 2개가 틀렸고, 틀린 곳에서 "같은 500이라도 출처가 다르다"는 걸 찾았습니다.</p>
-        <div class="metrics">
-          <div class="metric"><div class="v">100<small>%</small></div><div class="k">6.8G 중 6.7G를 채움</div></div>
-          <div class="metric"><div class="v">0<small>건</small></div><div class="k">그 시각 앱 로그의 에러 → 요청이 앱까지 안 감</div></div>
-          <div class="metric"><div class="v">20KB &gt; 16KB</div><div class="k">그림 저장 본문 &gt; Nginx 메모리 버퍼 → 임시 파일</div></div>
-          <div class="metric"><div class="v">15<small>분</small></div><div class="k">스스로 파일을 지우는 안전장치</div></div>
-        </div>
         <dl class="steps">
           <dt>준비</dt><dd>직전 DB 백업 + EBS 스냅샷. SSH가 없어서 SSM이 막히면 들어갈 수 없으니, <span class="n">15분</span> 뒤 서버가 스스로 파일을 지우도록 <code>systemd-run</code>으로 예약</dd>
           <dt>예측 → 결과</dt><dd>
@@ -788,19 +788,11 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
         <a class="source" href="https://github.com/ddonni/mysite-infra/blob/main/TROUBLESHOOTING.md">원본 기록 (#12) →</a>
       </article>
 
-      <details class="more-cases">
-        <summary>다른 사례 6건 더 보기 <small>첫 요청 22초 · 가끔 나는 500 · 사진 CORS · 파드 경쟁 조건 · 쿠버네티스 장애 실험 · 무한 재시작</small></summary>
       <!-- 이사 -->
       <article class="case" id="c-move" data-label="첫 요청 22초" data-sub="이사 결정 · 원인 분석">
         <div class="meta"><span class="proj">Archive Room</span>2026-10 · Render → AWS EC2</div>
         <h3>첫 요청 22초 → 서버를 직접 운영해 0.285초</h3>
         <p class="one">"무료라 느리다"에서 멈추지 않고, 22초가 어디서 나오는지 쪼갠 뒤 옮길 곳과 방식을 정했습니다.</p>
-        <div class="metrics">
-          <div class="metric"><div class="v">22.0<small>초</small></div><div class="k">이사 전 첫 요청 (15분 무요청 후, 10회 평균)</div></div>
-          <div class="metric"><div class="v">0.285<small>초</small></div><div class="k">이사 후 같은 조건 10회 평균</div></div>
-          <div class="metric"><div class="v">0.008<small>초</small></div><div class="k">그중 서버 처리 시간</div></div>
-          <div class="metric"><div class="v">87<small>%</small></div><div class="k">남은 시간 중 무료 DNS 조회 (0.249초)</div></div>
-        </div>
         <dl class="steps">
           <dt>문제</dt><dd>배포 후 직접 써 보니 첫 접속이 지나치게 느렸음. Render 무료 플랜은 15분간 요청이 없으면 잠듦</dd>
           <dt>쪼개기</dt><dd>배포 로그 시각으로 나눠 보니 컨테이너 기동 약 <span class="n">14초</span> + 앱 import 약 <span class="n">1초</span> + DB 연결·마이그레이션 확인 약 <span class="n">7초</span> = 앱 기동 시간</dd>
@@ -809,7 +801,7 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
             <li>DB는 RDS(월 <span class="n">2만 원</span> 이상) 대신 같은 서버의 PostgreSQL. 인스턴스(t4g.micro, 1GB)가 작다고 의심해 <code>free</code>로 메모리를 직접 확인하고 스왑 <span class="n">1GB</span> 추가</li>
             <li>인스턴스가 바뀌어도 프런트를 고치지 않게 IP 대신 도메인, 비용 때문에 무료 DNS(DuckDNS)</li>
           </ul></dd>
-          <dt>결과</dt><dd>첫 요청 <span class="n">22.0초 → 0.285초</span>. 남은 약 0.25초는 무료 DNS 조회(TTL 60초)로 확인했고, 비용 대비 체감 차이가 작아 그대로 둠. 월 약 <span class="n">$12</span>로 운영 중</dd>
+          <dt>결과</dt><dd>첫 요청 <span class="n">22.0초 → 0.285초</span>(같은 조건에서 각 10회 평균). 남은 약 0.25초는 무료 DNS 조회(TTL 60초)로 확인했고, 비용 대비 체감 차이가 작아 그대로 둠. 월 약 <span class="n">$12</span>로 운영 중</dd>
         </dl>
         <div class="learn"><b>배운 점</b><ul>
           <li>"always-on이 잠드는 서버보다 빠른 건 당연"하므로 속도 자체는 성과로 내세우지 않는다. 숫자를 쪼개 원인을 확인한 과정이 핵심이다</li>
@@ -822,11 +814,6 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
         <div class="meta"><span class="proj">Archive Room</span>#10 · 2026-10-18 · 운영 중 발견</div>
         <h3>하루 중 첫 요청만 500, 다시 하면 성공</h3>
         <p class="one">원인은 새벽 자동 업데이트가 재시작한 DB였습니다.<br>고치기 전 버전으로 되돌려 같은 조건에서 500이 나는 것까지 확인했습니다.</p>
-        <div class="metrics">
-          <div class="metric"><div class="v">21<small>바이트</small></div><div class="k">500 응답 크기 → Nginx가 아니라 <b>앱</b>이 낸 것</div></div>
-          <div class="metric"><div class="v">06:19:58</div><div class="k">자동 업데이트 중 PostgreSQL 재시작 시각</div></div>
-          <div class="metric"><div class="v">500 → 200</div><div class="k">같은 조건, 고치기 전 / 고친 뒤</div></div>
-        </div>
         <dl class="steps">
           <dt>증상</dt><dd>WebSocket 연결을 처음 시도할 때만 500, 25초 뒤 다시 하면 101. 그 뒤로 재현되지 않음</dd>
           <dt>확인한 것</dt><dd><ul>
@@ -858,14 +845,8 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
         <div class="meta"><span class="proj">Archive Room</span>#13 · 2026-10-25 · 사진 버킷 이전 후</div>
         <h3>숫자는 다 맞는데 로비에서만 사진이 안 보임 → CORS, 그다음엔 캐시</h3>
         <p class="one">서버 쪽 숫자가 다 맞아도, 클라이언트가 응답을 어떻게 쓰느냐에 따라 실패할 수 있다는 걸 배웠습니다.</p>
-        <div class="metrics">
-          <div class="metric"><div class="v">149 / 0</div><div class="k">사진 복사 성공 / 실패</div></div>
-          <div class="metric"><div class="v">151<small>개</small></div><div class="k">URL 전부 HTTP 200인데도 안 보임</div></div>
-          <div class="metric"><div class="v">1<small>년</small></div><div class="k">캐시 수명 (<code>max-age=31536000, immutable</code>)</div></div>
-          <div class="metric"><div class="v">1<small>시간 이내</small></div><div class="k">발견부터 해결까지</div></div>
-        </div>
         <dl class="steps">
-          <dt>진단 1</dt><dd>라이브러리(<code>&lt;img&gt;</code>)는 보이고 로비(WebGL)만 안 보임 → 같은 사진을 쓰는 방식이 다름. 콘솔의 <code>Access-Control-Allow-Origin</code> 에러 → 새 버킷에 CORS 누락. 3D는 코드가 픽셀을 읽어서 CORS가 필요함</dd>
+          <dt>진단 1</dt><dd>사진 주소 151개는 모두 200. 라이브러리(<code>&lt;img&gt;</code>)는 보이고 로비(WebGL)만 안 보임 → 같은 사진을 쓰는 방식이 다름. 콘솔의 <code>Access-Control-Allow-Origin</code> 에러 → 새 버킷에 CORS 누락. 3D는 코드가 픽셀을 읽어서 CORS가 필요함</dd>
           <dt>진단 2</dt><dd><ul>
             <li>영화 사진만 계속 안 보임. <code>curl</code>로는 헤더가 있음 → 서버는 정상</li>
             <li>시크릿 창에서는 보임 → 내 브라우저의 상태가 문제</li>
@@ -885,16 +866,11 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
         <div class="meta"><span class="proj">Archive Room</span>쿠버네티스 실습 · 2026-11-06</div>
         <h3>앱을 2개로 늘리자 드러난 마이그레이션 경쟁 조건</h3>
         <p class="one">운영(앱 1개)에서는 절대 보이지 않던 버그를 쿠버네티스로 옮기며 찾았습니다.</p>
-        <div class="metrics">
-          <div class="metric"><div class="v">RESTARTS 1 → 0</div><div class="k">같은 조건(빈 DB, 파드 2개), 고치기 전 / 고친 뒤</div></div>
-          <div class="metric"><div class="v">2<small>개</small></div><div class="k">동시에 "테이블이 없다"고 판단한 파드</div></div>
-          <div class="metric"><div class="v">0<small>줄</small></div><div class="k">두 번째 파드 로그의 <code>Running upgrade</code></div></div>
-        </div>
         <dl class="steps">
           <dt>증상</dt><dd>빈 DB에 처음 배포하니 백엔드 파드 하나가 <code>RESTARTS 1</code>, 다시 뜬 뒤엔 정상</dd>
           <dt>확인한 것</dt><dd><code>describe pod</code>로 이전 컨테이너가 <code>Error</code>로 끝난 걸 보고 <code>logs --previous</code>로 죽기 직전 로그 확인. startup probe 실패는 결과였고 원인이 아니었음</dd>
           <dt>원인</dt><dd>두 파드가 동시에 마이그레이션을 시작해, 늦은 쪽이 <code>already exists</code>로 죽음</dd>
-          <dt>해결</dt><dd>기동 마이그레이션을 PostgreSQL <b>advisory lock</b>으로 감쌈. 먼저 잡은 쪽만 실행하고, 연결이 끊기면 잠금도 풀려서 중간에 죽어도 남지 않음</dd>
+          <dt>해결</dt><dd>기동 마이그레이션을 PostgreSQL <b>advisory lock</b>으로 감쌈. 먼저 잡은 쪽만 실행하고, 연결이 끊기면 잠금도 풀려서 중간에 죽어도 남지 않음. 같은 조건(빈 DB, 파드 2개)에서 재시작이 1번에서 0번이 된 것을 확인</dd>
           <dt>다른 방법</dt><dd>마이그레이션을 배포 전 Job(ArgoCD PreSync 훅)으로 떼기. EC2와 같은 코드로 두 환경을 돌리려고 잠금을 고름</dd>
         </dl>
         <a class="source" href="https://github.com/ddonni/mysite-infra#쿠버네티스-로컬-실습-k8s">원본 기록 →</a>
@@ -904,13 +880,7 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
       <article class="case" id="c-k8s" data-label="쿠버네티스에서 DB를 멈추면?" data-sub="쿠버네티스 · 장애 실험">
         <div class="meta"><span class="proj">Archive Room</span>kind 클러스터 · Prometheus · Grafana · #11과 같은 장애</div>
         <h3>DB를 멈추면 쿠버네티스는 어떻게 할까?</h3>
-        <p class="one">같은 앱과 DB를 PC의 kind 클러스터에 올리고, EC2 때(#11)와 같은 장애를 일으켰습니다.<br>실행 전에 예측을 먼저 적었습니다.</p>
-      <div class="grid g4" style="margin-bottom:22px">
-        <div class="stat"><div class="num">12<small>분</small></div><div class="label">DB 중지 시간</div><p><code>scale statefulset postgres --replicas=0</code></p></div>
-        <div class="stat"><div class="num">2 / 5</div><div class="label">틀린 예측</div><p>틀린 곳에서 요청 경로를 다시 배움</p></div>
-        <div class="stat"><div class="num">5<small>초</small> × 2</div><div class="label">readiness 탈락까지</div><p>약 10초. 수집 간격 30초라 그래프로는 못 잼</p></div>
-        <div class="stat"><div class="num">0</div><div class="label">재시작 · 사람 개입</div><p>DB가 돌아오자 저절로 회복</p></div>
-      </div>
+        <p class="one">같은 앱과 DB를 PC의 kind 클러스터에 올리고, EC2 때(#11)처럼 DB를 멈췄습니다. 이번에는 12분 동안 지켜봤습니다.<br>실행 전에 예측을 먼저 적었습니다.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>예측</th><th>결과</th><th></th></tr></thead>
@@ -934,14 +904,9 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
         <div class="meta"><span class="proj">Archive Room</span>#8 · 2026-10-17 / #14 · 2026-10-27</div>
         <h3>앱이 계속 죽는데 겉으로는 살아 있고, 재시작 직후엔 502</h3>
         <p class="one">systemd와 Nginx가 각각 장애를 어떻게 보여 주는지 배웠습니다.</p>
-        <div class="metrics">
-          <div class="metric"><div class="v">100<small>회+</small></div><div class="k">3초마다 죽고 다시 뜬 횟수</div></div>
-          <div class="metric"><div class="v">0<small>줄</small></div><div class="k">찍힌 Traceback (로깅이 꺼져 있었음)</div></div>
-          <div class="metric"><div class="v">502</div><div class="k">재시작 직후. 앱이 없으면 500이 아니라 Nginx의 502</div></div>
-        </div>
         <dl class="steps">
-          <dt>#8 원인</dt><dd>서버 코드(10/08)가 DB(10/15 마이그레이션)보다 오래돼서 기동 마이그레이션이 실패. <code>Restart=always</code> 때문에 <code>status</code>가 잠깐씩 <code>active</code>로 보였음</dd>
-          <dt>#9 덤</dt><dd>Traceback이 안 보인 이유를 추적하다 alembic이 로깅 설정을 덮어써 uvicorn 로그를 꺼 버리는 문제를 찾아 고침</dd>
+          <dt>#8 원인</dt><dd>앱이 3초마다 100번 넘게 재시작. 서버 코드(10/08)가 DB(10/15 마이그레이션)보다 오래돼서 기동 마이그레이션이 실패. <code>Restart=always</code> 때문에 <code>status</code>가 잠깐씩 <code>active</code>로 보였음</dd>
+          <dt>#9 함께 찾은 것</dt><dd>Traceback이 안 보인 이유를 추적하다 alembic이 로깅 설정을 덮어써 uvicorn 로그를 꺼 버리는 문제를 찾아 고침</dd>
           <dt>#14 정리</dt><dd>
             <div class="table-wrap"><table>
               <thead><tr><th>상황</th><th>누가 응답</th><th>코드</th></tr></thead>
