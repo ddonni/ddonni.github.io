@@ -568,6 +568,14 @@ td.no { color: var(--bad); font-weight: 700; white-space: nowrap; }
         <li>systemd 하드닝: <code>NoNewPrivileges</code>, <code>ProtectSystem=strict</code>, <code>ProtectHome</code>, <code>PrivateTmp</code></li>
       </ul>
     </div>
+    <div class="box" style="grid-column:1/-1">
+      <h3>공격 요청 대응 — 실제 접근 로그를 보고 기준을 정함</h3>
+      <ul>
+        <li><b>분석</b>: 보안 과정(SKT ALEPH)에서 배운 차단·알림·기록 분류를 내 서버 로그에 적용. 요청 약 1만 3천 건 중 12%가 <code>/.env</code>, <code>.php</code> 같은 공격 탐색이었고, 2xx 응답은 없었음</li>
+        <li><b>차단은 IP가 아니라 경로로</b>: 공격은 대부분 몇 분 안에 끝나고, IP를 막으면 같은 IP를 쓰는 정상 사용자도 막힘. Nginx가 첫 요청부터 거절</li>
+        <li><b>알림은 확인이 필요할 때만</b>: 공격으로 보이는 요청이 2xx나 500을 받으면 디스코드로 알림. 나머지는 기록만 남겨 알림에 무뎌지지 않게 함</li>
+      </ul>
+    </div>
   </div>
 </section>
 
